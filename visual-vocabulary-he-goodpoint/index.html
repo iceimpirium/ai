@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אוצר מילים חזותי – Goodpoint</title>
+<meta name="claude:search" content="מדריך אינטראקטיבי בעברית לבחירת סוג תרשים לפי הקשר בנתונים, בצבעי Goodpoint: רקע טורקיז כהה עם שדה כוכבים, כרטיסי זכוכית בגוון טורקיז ומבטא ירוק ניאון. בוחרים אחת מ־9 קטגוריות מסרגל ניווט צף, מחפשים ופותחים כרטיס של כל אחד מ־72 סוגי התרשימים עם איור, תיאור, חלופות ופרומפט מוכן להעתקה לכלי AI כמו Copilot; כל כרטיס מסומן אם התרשים מובנה ב־Office, נבנה בעקיפין או דורש Python. בהשראת Visual Vocabulary, מאת אדי לבנטמן ו־Goodpoint, עם קישור לאתר.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: מצפה כוכבים שקט – עורכי, רגוע, משקל בינוני בלבד, בלי צעקות
+   IDEA: מפת קבוצות כוכבים של תרשימים: כל סוג תרשים הוא כוכב, כל קטגוריה היא קבוצת כוכבים
+   PICTURE: לוח זכוכית רחב בגיבור עם 9 קבוצות הכוכבים; איורים בלבן־לילך שמאירים בלבנדר במעבר עכבר
+   COLOUR and TYPE: צבעי Goodpoint – רקע #014040, משטחים #065050/#0a5e5e, טקסט לבן, מבטא #44F076, גרדיאנט ירוק רק על טקסט; Google Sans 400/500
+   LAYOUT: ניווט גלולה צף, גיבור ממורכז, כותרות מקטע ממורכזות, רשת 4 עמודות, מפרידי אורורה */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{--void:#014040;--bg:#065050;--indigo:#0a5e5e;--ink:#ffffff;--ash:#b8d8d8;--fog:#94c4c4;--acc:#44F076;--iris:rgba(68,240,118,.45);--ax:#7aabab;--edge:rgba(255,255,255,.08);--glow:inset 0 0 24px rgba(255,255,255,.04);--glow2:inset 0 0 24px rgba(255,255,255,.06);--rim:inset 0 -7px 11px rgba(68,240,118,.12);--cosmic:linear-gradient(135deg,#44F076,#a0ffc0);--aurora:linear-gradient(90deg,rgba(68,240,118,0),#44F076 45%,#9FEFFB 60%,rgba(159,239,251,0))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--void);color:var(--ink);font:16px/1.5 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Google Sans",system-ui,sans-serif;font-weight:500;margin:0;text-wrap:balance}
+b{font-weight:500}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(16px,4vw)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.ic{color:var(--ink);transition:color .2s}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:32px;background:var(--bg);border:1px solid var(--iris);padding:5px 14px;font-size:13px;font-weight:500;box-shadow:var(--rim)}
+.aur{height:1px;border:0;margin:0;background:var(--aurora)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<style>
+.navp{position:sticky;top:12px;z-index:10;display:flex;justify-content:center;padding:16px 12px 0}
+.pill{display:flex;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;background:rgba(6,80,80,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;box-shadow:var(--glow2),inset 0 0 0 1px var(--edge);padding:4px}
+.pill::-webkit-scrollbar{display:none}
+.cat{flex:none;border:0;background:none;border-radius:999px;min-height:44px;padding:8px 15px;font-size:15px;color:var(--ash);white-space:nowrap;transition:color .2s,background .2s}
+.cat:hover{color:var(--ink)}
+.cat[aria-pressed=true]{background:var(--indigo);color:var(--ink);box-shadow:var(--rim)}
+.cat.here{color:var(--ink);background:rgba(68,240,118,.12)}
+.sbtn{flex:none;border:0;background:none;border-radius:999px;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--ash);border-inline-start:1px solid var(--edge);margin-inline-start:2px}
+.sbtn:hover,.sbtn[aria-expanded=true]{color:var(--acc)}
+.navp{position:sticky}
+.sbar{position:absolute;top:calc(100% + 8px);inset-inline:0;margin-inline:auto;width:min(560px,calc(100% - 24px));display:flex;gap:6px;background:rgba(6,80,80,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;box-shadow:var(--glow2),inset 0 0 0 1px var(--edge);padding:8px}
+.sbar[hidden]{display:none}
+.sbar input{flex:1;width:0;min-height:44px;font:inherit;font-size:16px;padding:8px 14px;border-radius:5px;border:1px solid rgba(255,255,255,.18);background:var(--void);color:var(--ink)}
+.sbar input:focus{outline:none;border-color:var(--acc)}
+.sbar input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.sbar button{border:1px solid rgba(255,255,255,.16);background:none;border-radius:5px;min-width:44px;color:var(--ash);font-size:20px}
+</style>
+<nav class="navp" aria-label="קטגוריות תרשימים"><div class="pill" id="cats"></div>
+  <div class="sbar" id="sbar" hidden><input id="q2" type="search" placeholder="חיפוש תרשים…" aria-label="חיפוש תרשים"><button id="sclose" aria-label="סגירת החיפוש">×</button></div></nav>
+
+<style>
+.hero{text-align:center;padding-block:clamp(40px,6vw,80px) 0}
+.hero h1{font-size:clamp(44px,7.4vw,72px);line-height:1.11;letter-spacing:-.5px;margin:20px 0 14px}
+.grad{background:var(--cosmic);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.56;color:var(--ash);max-width:60ch;margin:0 auto 12px}
+.cr{font-size:13px;color:var(--fog);margin:0}
+.by{color:var(--acc);text-decoration:none;font-weight:500}.by:hover{color:var(--ink)}
+.board{margin-top:36px;border-radius:24px;background:var(--bg);box-shadow:var(--glow2),inset 0 0 0 1px var(--edge);padding:10px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.tile{border:0;border-radius:16px;background:rgba(10,94,94,.4);box-shadow:var(--glow);padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:background .2s,box-shadow .2s}
+.tile svg{width:44px;height:44px}
+.tile b{font-size:14px;line-height:1.25}
+.tile span{display:none}
+.tile:hover,.tile[aria-pressed=true]{background:var(--indigo)}
+.tile[aria-pressed=true]{box-shadow:var(--glow2),inset 0 0 0 1px var(--acc)}
+.tile:hover .ic,.tile:focus-visible .ic,.tile:active .ic,.tile[aria-pressed=true] .ic{color:var(--acc)}
+.find{display:flex;gap:8px;max-width:720px;margin:40px auto 0}
+.aip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:5px;border:1px solid var(--iris);background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;box-shadow:var(--rim);white-space:nowrap;transition:border-color .2s}
+.aip:hover{border-color:var(--acc)}
+@media(max-width:520px){.find{flex-wrap:wrap}.find input{flex-basis:100%}.aip{width:100%;justify-content:center}}
+.find input{flex:1;width:0;min-height:48px;font:inherit;font-size:16px;padding:10px 16px;border-radius:5px;border:1px solid rgba(255,255,255,.18);background:var(--bg);color:var(--ink);box-shadow:var(--glow)}
+.find input::placeholder{color:var(--fog)}
+.find input:focus{outline:none;border-color:var(--acc)}
+.hint{font-size:13px;color:var(--fog);margin:8px 0 0}
+.count{font-size:13px;color:var(--ash);margin-top:4px;min-height:20px}
+@media(max-width:900px){.board{display:none}}
+</style>
+<header class="wrap hero">
+  <span class="badge"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.3 4.7 12 6 7.3 7.3 6 12 4.7 7.3 0 6 4.7 4.7Z" fill="#44F076"/></svg>72 סוגי תרשימים · 9 קטגוריות</span>
+  <h1>אוצר מילים <span class="grad">חזותי</span></h1>
+  <p class="lead">לפני שבוחרים תרשים, שואלים שאלה אחת: איזה קשר בנתונים הכי חשוב לסיפור? בחרו אותו מתוך 9 הקטגוריות ועיינו בתרשימים שמתאימים לו. המדריך לא מחליט בשבילכם – הוא נותן נקודת פתיחה טובה להחלטה.</p>
+  <p class="cr">מאת <a class="by" href="https://goodpoint.co.il" target="_blank" rel="noopener">אדי לבנטמן · Goodpoint</a> · בהשראת Visual Vocabulary של ה־Financial Times</p>
+  <div class="board" id="mosaic" aria-label="קטגוריות"></div>
+  <div class="find"><input id="q" type="search" placeholder="חיפוש תרשים…" aria-label="חיפוש תרשים" aria-describedby="hint"><button class="aip" id="aip"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.3 4.7 12 6 7.3 7.3 6 12 4.7 7.3 0 6 4.7 4.7Z" fill="#44F076"/></svg>איזה תרשים מתאים לי?</button></div>
+  <p class="hint" id="hint">למשל: עוגה, גרף עמודות, מפות, histogram</p>
+  <div class="count" id="count" aria-live="polite"></div>
+</header>
+
+<style>
+main{padding-block:24px 96px;scroll-margin-top:84px}
+.panel:first-child{padding-top:24px}.panel:first-child>.aur{margin-bottom:48px}
+.panel{padding-top:72px}.panel>.aur{margin-bottom:72px}
+.ph{text-align:center;max-width:720px;margin:0 auto 40px}
+.ph .badge{margin-bottom:20px}
+.ph h2{font-size:clamp(32px,4.6vw,48px);line-height:1.17;letter-spacing:-.3px;margin-bottom:12px}
+.ph p{margin:0;color:var(--ash);font-size:18px;line-height:1.56}
+.ph .ex{margin-top:14px;font-size:15px;color:var(--fog)}.ph .ex b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border:0;border-radius:16px;background:var(--bg);box-shadow:var(--glow),inset 0 0 0 1px rgba(255,255,255,.06);padding:24px;text-align:start;display:flex;flex-direction:column;gap:4px;transition:background .2s,box-shadow .2s}
+.card:hover{background:var(--indigo);box-shadow:var(--glow2),inset 0 0 0 1px rgba(68,240,118,.4)}
+.card:hover .ic,.card:focus-visible .ic,.card:active .ic{color:var(--acc)}
+.card:active{background:var(--indigo)}
+.card svg{width:100%;aspect-ratio:1;max-height:132px;margin-bottom:14px}
+.card h3{font-size:18px;line-height:1.33}
+.card .en{font-size:13px;color:var(--fog);direction:ltr;text-align:end}
+.card p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--fog)}
+.fe{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--fog);margin-top:auto;padding-top:12px}
+.fe::before{content:"";width:8px;height:8px;border-radius:50%;box-sizing:border-box;flex:none}
+.fe-n::before{background:var(--acc)}
+.fe-w::before{border:1.5px solid var(--acc);background:linear-gradient(90deg,var(--acc) 50%,transparent 50%)}
+.fe-c::before{border:1.5px solid var(--fog)}
+.tag{display:inline-block;border-radius:32px;border:1px solid var(--iris);background:var(--bg);font-size:12px;font-weight:500;padding:2px 10px;color:var(--ink);align-self:flex-start;justify-self:start;box-shadow:var(--rim)}
+.empty{text-align:center;padding:56px 0}
+.empty p{color:var(--ash);font-size:18px;margin:0 0 20px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.jump button{border:0;border-radius:5px;min-height:44px;padding:10px 16px;background:var(--indigo);color:var(--ink);font-weight:500;font-size:15px;box-shadow:var(--glow)}
+.jump button:hover{color:var(--acc)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+  .panel{padding-top:48px}.panel>.aur{margin-bottom:48px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .card{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:14px 16px;align-content:start}
+  .card svg{grid-column:1;grid-row:1/span 4;width:72px;margin:0;max-height:none}
+  .card>:not(svg){grid-column:2}.card .en{display:none}
+  .card p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}}
+</style>
+<main class="wrap" id="main"></main>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(780px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:var(--glow2),inset 0 0 0 1px var(--edge)}
+dialog::backdrop{background:rgba(0,28,28,.8);backdrop-filter:blur(6px)}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:28px}
+.dg>svg{width:100%;aspect-ratio:1;background:var(--void);border-radius:16px;padding:9%;box-shadow:var(--glow2)}
+.dg h2{font-size:clamp(26px,3.4vw,32px);line-height:1.25;letter-spacing:-.2px;margin:14px 0 2px}
+.dg .en{direction:ltr;text-align:end;color:var(--fog);font-size:14px;margin-bottom:14px}
+.dg p{margin:0 0 18px;color:var(--ash)}
+.dg h3{font-size:14px;color:var(--fog);font-weight:400;margin:0 0 8px}
+.also{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.also .tag{min-height:32px;padding:4px 12px}
+.alts button{border:1px solid rgba(255,255,255,.16);background:none;border-radius:5px;min-height:36px;padding:6px 12px;font-size:14px;color:var(--ash);transition:color .2s,border-color .2s}
+.alts button:hover{color:var(--ink);border-color:var(--acc)}
+.dnav{display:flex;justify-content:space-between;gap:8px;padding:0 28px 24px}
+.dnav[hidden]{display:none}
+.pbox{grid-column:1/-1;border-radius:16px;background:var(--void);box-shadow:var(--glow2),inset 0 0 0 1px var(--edge);padding:18px 20px}
+.ph2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.pbox h3{font-size:16px;color:var(--ink);font-weight:500;margin:0}
+.pbox .fe{padding-top:0;margin:0}
+.pbox pre{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.7;color:var(--ash);text-align:start}
+.pbox mark{background:none;color:var(--acc);font-weight:500}
+.pact{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.copy{border:0;border-radius:5px;min-height:44px;padding:10px 18px;background:var(--acc);color:var(--void);font-weight:500;font-size:15px;box-shadow:var(--rim);transition:background .2s}
+.copy:hover{background:#6ff593}
+.pact span{font-size:13px;color:var(--fog)}
+.selhead{grid-column:1/-1;padding-inline-end:52px}
+.selhead h2{margin-top:16px}
+.dnav button,.x{min-height:44px;min-width:44px;border:1px solid rgba(255,255,255,.16);border-radius:5px;background:none;padding:8px 16px;color:var(--ash);font-size:15px}
+.dnav button:hover:not(:disabled),.x:hover{color:var(--ink);border-color:var(--acc)}
+.dnav button:disabled{opacity:.35;cursor:default}
+.x{position:absolute;top:12px;inset-inline-end:12px;padding:0;font-size:20px;line-height:1}
+@media(max-width:600px){.dg{grid-template-columns:1fr;padding:20px}.dg>svg{max-width:240px;justify-self:center}.dnav{padding:0 20px 20px}}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="x" id="dx" aria-label="סגירה">×</button>
+  <div class="dg" id="dbody"></div>
+  <div class="dnav"><button id="dprev">→ הקודם</button><button id="dnext">הבא ←</button></div>
+</dialog>
+
+<style>
+.credit{margin:0 auto 72px;border-radius:24px;background:var(--bg);box-shadow:var(--glow2),inset 0 0 0 1px var(--edge);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center}
+.credit .badge{margin-bottom:16px}
+.credit h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2;letter-spacing:-.2px;margin-bottom:10px}
+.credit p{margin:0;color:var(--ash);font-size:17px;line-height:1.56;max-width:56ch}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:5px;background:var(--acc);color:var(--void);font-size:17px;font-weight:500;text-decoration:none;box-shadow:var(--rim),0 0 0 1px rgba(68,240,118,.5);white-space:nowrap;transition:background .2s}
+.cta:hover{background:#6ff593}
+.cta svg{transition:transform .2s}.cta:hover svg{transform:translateX(-4px)}
+.cta small{font-size:14px;opacity:.85;direction:ltr}
+@media(max-width:700px){.credit{grid-template-columns:1fr}.cta{justify-content:center;width:100%}.cta small{display:none}}
+footer{padding-block:0 56px;font-size:14px;color:var(--fog)}
+footer .aur{margin-bottom:32px}
+footer p{margin:0 0 8px;max-width:80ch}
+footer a{color:var(--acc)}
+footer a:hover{color:var(--ink)}
+</style>
+<section class="wrap" aria-labelledby="crh">
+  <div class="credit">
+    <div>
+      <span class="badge"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.3 4.7 12 6 7.3 7.3 6 12 4.7 7.3 0 6 4.7 4.7Z" fill="#44F076"/></svg>כתיבה ועיצוב</span>
+      <h2 id="crh"><span class="grad">אדי לבנטמן</span> · Goodpoint</h2>
+      <p>מדריך התרשימים בעברית – הטקסטים, האיורים, הפרומפטים לכלי AI והעיצוב – נכתב ועוצב על ידי אדי לבנטמן ב־Goodpoint.</p>
+    </div>
+    <a class="cta" href="https://goodpoint.co.il" target="_blank" rel="noopener">לאתר Goodpoint <small>goodpoint.co.il</small><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<footer class="wrap">
+  <hr class="aur">
+  <p>כתיבה ועיצוב: אדי לבנטמן, <a href="https://goodpoint.co.il" target="_blank" rel="noopener">Goodpoint</a>. מבנה הקטגוריות בהשראת <a href="https://ft-interactive.github.io/visual-vocabulary/">Visual Vocabulary</a> של שולחן הגרפיקה של ה־Financial Times, שנוצר בעצמו בהשראת The Graphic Continuum מאת ג'ון שוואביש וסברינו ריבקה.</p>
+  <p>הטקסטים, האיורים והפרומפטים נכתבו מחדש לעמוד הזה. העמוד אינו קשור ל־Financial Times.</p>
+</footer>
+
+<script>
+{
+const CATS=[
+{id:'deviation',f:'#E6B00F',cd:'#E6B00F',q:'כמה זה חורג מהיעד או מהאפס?',he:'סטייה',en:'Deviation',c:'#E6B00F',ci:'#1b1b1b',d:'כשהסיפור הוא המרחק מנקודת ייחוס – אפס, יעד, ממוצע או תחזית – ולא הערך עצמו. מתאים גם לתשובות שיש להן כיוון, כמו בעד ונגד.',ex:'מאזן סחר, ביצוע מול תקציב, טמפרטורה ביחס לממוצע',ic:'barDiv'},
+{id:'correlation',f:'#86653f',cd:'#c29a6a',q:'איך שני דברים קשורים זה לזה?',he:'מתאם',en:'Correlation',c:'#977348',ci:'#fff',d:'כשבודקים אם שני מדדים נעים יחד. כדאי לכתוב במפורש אם הקשר סיבתי או לא – בלי זה, רוב הקוראים יניחו שכן.',ex:'שכר ושביעות רצון, תקציב שיווק ומכירות, השכלה והכנסה',ic:'scatter'},
+{id:'change',f:'#237f34',cd:'#3fb856',q:'איך זה השתנה עם הזמן?',he:'שינוי לאורך זמן',en:'Change over Time',c:'#28903B',ci:'#fff',d:'כשהשאלה היא לאן הדברים הולכים. טווח הזמן שבוחרים – שעה, שנה או עשור – משנה את הסיפור, ולכן כדאי לבחור אותו בכוונה.',ex:'מכירות חודשיות, מחיר מניה, נתוני תעסוקה לאורך שנים',ic:'line'},
+{id:'ranking',f:'#00789a',cd:'#22b3d6',q:'מי במקום הראשון?',he:'דירוג',en:'Ranking',c:'#008EB0',ci:'#fff',d:'כשחשוב מי לפני מי, יותר מהערך המדויק. מיון הוא חובה, והבלטה של הפריט המעניין עוזרת לקורא למצוא אותו מיד.',ex:'טבלאות ליגה, דירוג סניפים, השוואה בין מדינות',ic:'barOrd'},
+{id:'distribution',f:'#F26522',cd:'#F26522',q:'איך הערכים מתפזרים?',he:'התפלגות',en:'Distribution',c:'#F26522',ci:'#1b1b1b',d:'כשרוצים להראות איך הערכים מתפזרים ולא רק את הממוצע: איפה רובם, כמה רחוק מגיעים הקצוות, והאם הצורה נוטה לצד אחד.',ex:'פערי שכר, גילאי לקוחות, זמני המתנה',ic:'hist'},
+{id:'part-to-whole',f:'#0054A6',cd:'#5b9be0',q:'ממה זה מורכב?',he:'חלק מהשלם',en:'Part to Whole',c:'#0054A6',ci:'#fff',d:'כשרוצים להראות ממה מורכב סך כולל. אם מעניינת רק ההשוואה בין גודל החלקים, תרשים מקטגוריית "גודל" יעבוד לרוב טוב יותר.',ex:'פילוח תקציב, נתח שוק, הרכב תיק השקעות',ic:'treemap'},
+{id:'magnitude',f:'#A3488C',cd:'#cf6fb8',q:'מה גדול יותר, ובכמה?',he:'גודל',en:'Magnitude',c:'#A3488C',ci:'#fff',d:'כשמשווים כמה יש מכל דבר. לפעמים מספיק לראות מה גדול יותר ולפעמים צריך לראות הבדלים קטנים – וזה מה שקובע את סוג התרשים. בדרך כלל מדובר בכמויות שנספרו, לא באחוזים.',ex:'הכנסות לפי מוצר, עובדים לפי מחלקה, היקפי ייצור',ic:'column'},
+{id:'spatial',f:'#9C9D94',cd:'#9C9D94',q:'איפה זה קורה?',he:'מרחבי',en:'Spatial',c:'#9C9D94',ci:'#1b1b1b',d:'רק כשהמיקום עצמו הוא חלק מהמסר. אם המפה לא חושפת דפוס שאי אפשר לראות בטבלה או בתרשים עמודות – עדיף לוותר עליה.',ex:'פריסת סניפים, צפיפות אוכלוסין, אזורי סיכון, תוצאות לפי אזור',ic:'choro'},
+{id:'flow',f:'#ABBD67',cd:'#ABBD67',q:'מה עבר מאיפה ולאן?',he:'זרימה',en:'Flow',c:'#ABBD67',ci:'#1b1b1b',d:'כשמשהו עובר ממקום למקום או ממצב למצב, ורוצים להראות כמה עבר ולאן. הזרימה יכולה להיות בין שלבים בתהליך או בין מקומות.',ex:'משפך לקוחות, העברות תקציב, ייצוא וייבוא, ניידות עובדים',ic:'sankey'}];
+
+// [category, icon, hebrew, english, description]
+const CH=[
+["deviation", "barDiv", "עמודות מתפצלות", "Diverging bar", "עמודות שיוצאות לשני צידי קו האפס – הבחירה הפשוטה כשחלק מהערכים חיוביים וחלק שליליים."],
+["deviation", "barDivSt", "עמודות מוערמות מתפצלות", "Diverging stacked bar", "מתאים במיוחד לסקרי עמדות: התשובות השליליות נערמות לצד אחד, החיוביות לצד השני, והמאזן נראה במבט אחד."],
+["deviation", "spine", "תרשים שדרה", "Spine", "מחלק ערך אחד לשני חלקים מנוגדים, אחד מכל צד של הציר – למשל גברים ונשים, או הכנסות והוצאות."],
+["deviation", "surplus", "קו עודף/גירעון ממולא", "Surplus/deficit filled line", "קו עם שטח צבוע בינו לבין קו הבסיס (או בין שני קווים), כך שרואים מיד מתי יש עודף ומתי גירעון."],
+["correlation", "scatter", "תרשים פיזור", "Scatterplot", "נקודה לכל פריט ומשתנה אחד על כל ציר. הדרך הבסיסית לבדוק אם שני מדדים קשורים זה לזה."],
+["correlation", "lineCol", "עמודות + קו", "Column + line", "כמות בעמודות ושיעור בקו, באותו תרשים – כדי לראות איך השניים מתנהגים יחד."],
+["correlation", "conScatter", "תרשים פיזור מחובר", "Connected scatterplot", "תרשים פיזור שהנקודות שלו מחוברות לפי סדר הזמן, וכך רואים איך הקשר בין שני מדדים התפתח."],
+["correlation", "bubble", "תרשים בועות", "Bubble", "תרשים פיזור עם ממד שלישי: גודל העיגול מייצג משתנה נוסף."],
+["correlation", "xyHeat", "מפת חום XY", "XY heatmap", "טבלה צבועה שבה כל תא מקבל גוון לפי הערך. טובה לגילוי דפוסים בין שתי קטגוריות, פחות לקריאת ערכים מדויקים."],
+["change", "line", "קו", "Line", "הבחירה הראשונה לסדרות עתיות. כשהמדידות לא סדירות, סמנים על הנקודות מראים איפה באמת יש נתונים."],
+["change", "colTime", "עמודות לאורך זמן", "Column", "עמודה לכל תקופה. עובד היטב למעקב לאורך זמן, בעיקר כשמציגים סדרה אחת."],
+["change", "colLineTime", "עמודות + קו לאורך זמן", "Column + line timeline", "עמודות לכמות וקו לשיעור על אותו ציר זמן – כשרוצים לעקוב אחרי שניהם יחד."],
+["change", "candle", "מחיר מניה (נרות)", "Stock price", "לכל יום \"נר\" שמראה פתיחה, סגירה, שיא ושפל. הכלי המקובל למעקב אחרי מסחר יומי."],
+["change", "slope", "תרשים שיפוע", "Slope", "שתי נקודות זמן (לפעמים שלוש) וקו ביניהן לכל פריט. עובד כשההשוואה בין ההתחלה לסוף מספרת את כל הסיפור."],
+["change", "area", "תרשים שטח", "Area chart", "מראה היטב איך הסך הכולל משתנה, אבל קשה לעקוב בו אחרי רכיב בודד בתוך הערימה. כדאי להשתמש בו בזהירות."],
+["change", "fan", "תרשים מניפה (תחזית)", "Fan chart (projections)", "קו עבר שממשיך לתחזית, עם רצועות שמתרחבות ככל שמתרחקים בזמן – כך רואים כמה אי־ודאות יש."],
+["change", "conScatterT", "פיזור מחובר לאורך זמן", "Connected scatterplot", "שני מדדים על שני הצירים ונקודה לכל שנה, מחוברות לפי הסדר. עובד כשיש לתנועה כיוון ברור."],
+["change", "calendar", "מפת חום לוח שנה", "Calendar heatmap", "רשת ימים בפריסת לוח שנה, צבועה לפי ערך. חושפת דפוסים יומיים, שבועיים ועונתיים – אבל לא ערכים מדויקים."],
+["change", "priestley", "ציר זמן פריסטלי", "Priestley timeline", "פס אופקי לכל פריט, מתאריך ההתחלה עד הסיום. מתאים כשמשך הזמן והחפיפה בין תקופות הם עיקר הסיפור."],
+["change", "circlesTime", "ציר זמן עיגולים", "Circle timeline", "עיגולים לאורך ציר זמן, בשורה נפרדת לכל קטגוריה, וגודלם לפי הערך – למשל אירועים לפי אזור."],
+["change", "seismo", "סייסמוגרמה", "Seismogram", "קווים אנכיים לאורך ציר זמן שגובהם לפי הערך. חלופה לציר זמן העיגולים כשיש בנתונים קפיצות חדות."],
+["ranking", "barOrd", "עמודות אופקיות ממוינות", "Ordered bar", "עמודות אופקיות ממוינות לפי גודל. המיון עצמו הוא מה שהופך השוואה לדירוג."],
+["ranking", "colOrd", "עמודות אנכיות ממוינות", "Ordered column", "אותו רעיון בעמודות אנכיות: ממיינים מהגבוה לנמוך, והדירוג נקרא מאליו."],
+["ranking", "symOrd", "סמלים פרופורציונליים ממוינים", "Ordered proportional symbol", "עיגולים ממוינים שגודלם לפי הערך. שימושי כשהפערים עצומים ואין צורך לראות הבדלים קטנים."],
+["ranking", "dotStrip", "רצועת נקודות", "Dot strip plot", "נקודה לכל פריט על קו משותף, כך שאפשר להציג כמה דירוגים זה מתחת לזה בלי לבזבז מקום."],
+["ranking", "slopeRank", "תרשים שיפוע", "Slope", "קו לכל פריט בין שתי נקודות – רואים מי טיפס ומי ירד בדירוג, בין תקופות או בין קבוצות."],
+["ranking", "lolH", "סוכרייה על מקל – אופקי", "Lollipop (horizontal)", "קו דק ונקודה בקצה במקום עמודה מלאה, כך שהעין נמשכת לערך עצמו. בגרסה האופקית נוח לקרוא גם שמות ארוכים."],
+["ranking", "lolV", "סוכרייה על מקל – אנכי", "Lollipop (vertical)", "קו דק ונקודה בראשו במקום עמודה מלאה, כך שהעין נמשכת לערך עצמו. הגרסה האנכית מתאימה למעט פריטים עם שמות קצרים."],
+["ranking", "bump", "תרשים מקומות", "Bump", "עוקב אחרי המקום של כמה פריטים לאורך כמה תקופות. מתאים כשהמיקום בטבלה חשוב יותר מהערך עצמו."],
+["distribution", "hist", "היסטוגרמה", "Histogram", "עמודות צמודות שכל אחת סופרת כמה ערכים נופלים בטווח מסוים. רווחים קטנים בין העמודות שומרים על הצורה הכוללת."],
+["distribution", "box", "תרשים קופסה", "Boxplot", "קופסה שמסמנת את מחצית הערכים האמצעית, קו לחציון ו\"שפמים\" לקצוות. נוח להשוואה בין כמה קבוצות."],
+["distribution", "violin", "תרשים כינור", "Violin plot", "כמו תרשים קופסה, אבל מציג גם את צורת ההתפלגות – שימושי כשיש יותר מפסגה אחת או זנב ארוך."],
+["distribution", "pyramid", "פירמידת אוכלוסין", "Population pyramid", "שתי היסטוגרמות גב אל גב, בדרך כלל גברים ונשים לפי קבוצות גיל. הדרך המוכרת להציג מבנה אוכלוסייה."],
+["distribution", "dotStripD", "רצועת נקודות", "Dot strip plot", "נקודה לכל ערך על קו אחד. רואים כל תצפית בנפרד, אבל כשערכים רבים זהים הנקודות מסתירות זו את זו."],
+["distribution", "dotPlot", "תרשים נקודות (טווח)", "Dot plot", "שתי נקודות לכל קטגוריה – מינימום ומקסימום, או לפני ואחרי – וקו ביניהן שמראה את הטווח."],
+["distribution", "barcode", "תרשים ברקוד", "Barcode plot", "פס אנכי דק לכל ערך, כך שכל הנתונים גלויים. עובד הכי טוב כשרוצים להבליט ערכים בודדים מתוך הכלל."],
+["distribution", "cumul", "עקומה מצטברת", "Cumulative curve", "עקומה של אחוז מצטבר מול אחוז מצטבר. ככל שהיא רחוקה יותר מהאלכסון, ההתפלגות פחות שוויונית."],
+["part-to-whole", "colStack", "עמודות מוערמות", "Stacked column", "עמודה שמחולקת לרכיבים. פשוט וברור עם 2–3 רכיבים, ונהיה קשה לקריאה מעבר לזה."],
+["part-to-whole", "mekko", "עמודות מוערמות פרופורציונליות", "Proportional stacked bar (Marimekko)", "משלב שתי שאלות בתרשים אחד: כמה גדולה כל קבוצה (רוחב העמודה) וממה היא מורכבת (החלוקה בתוכה). מתאים לנתונים פשוטים יחסית."],
+["part-to-whole", "pie", "עוגה", "Pie", "מוכר לכולם ומבהיר שמדובר בשלם אחד. החיסרון: קשה להשוות פלחים בגדלים דומים, אז כדאי להגביל את מספרם."],
+["part-to-whole", "donut", "סופגנייה", "Doughnut", "עוגה עם חור במרכז, ובחור אפשר להציג את הסך הכולל או את המספר החשוב."],
+["part-to-whole", "treemap", "מפת עץ", "Treemap", "מלבנים בתוך מלבנים ששטחם לפי הערך – מתאים להיררכיה. כשיש הרבה פריטים קטנים הם הופכים לפסיפס לא קריא."],
+["part-to-whole", "voronoi", "דיאגרמת וורונוי", "Voronoi", "מחלק את המרחב לתאים סביב נקודות: כל מקום בתא קרוב לנקודה שלו יותר מלכל נקודה אחרת."],
+["part-to-whole", "sunburst", "תרשים קרני שמש", "Sunburst", "טבעות שכל אחת היא רמה בהיררכיה. מרשים לעין אבל קשה לקריאה, אז כדאי לשמור אותו למקרים מיוחדים."],
+["part-to-whole", "arc", "קשת", "Arc", "חצי עיגול שמחולק לפלחים. השימוש הנפוץ: חלוקת מושבים בפרלמנט."],
+["part-to-whole", "gridplot", "תרשים רשת", "Gridplot", "רשת של 100 ריבועים שכל אחד מהם הוא אחוז אחד. ברור במיוחד עם מספרים שלמים, ונוח להציב כמה רשתות זו ליד זו."],
+["part-to-whole", "venn", "דיאגרמת ון", "Venn", "עיגולים חופפים שמראים מה משותף לקבוצות. מתאים להמחשת רעיון, לא להצגת כמויות."],
+["part-to-whole", "waterfall", "מפל", "Waterfall", "מתחיל בערך אחד, מוסיף ומחסיר רכיבים, ומגיע לערך הסופי – כך רואים גם את החלקים השליליים."],
+["magnitude", "column", "עמודות אנכיות", "Column", "עמודה לכל קטגוריה – הדרך הישירה להשוות גדלים. הציר חייב להתחיל ב־0, אחרת ההשוואה מטעה."],
+["magnitude", "bar", "עמודות אופקיות", "Bar", "כמו עמודות אנכיות, אבל על הצד – עדיף כששמות הקטגוריות ארוכים ואין ציר זמן. גם כאן הציר מתחיל ב־0."],
+["magnitude", "colGroup", "עמודות אנכיות מקובצות", "Paired column", "כמה עמודות צמודות לכל קטגוריה, אחת לכל סדרה. ברור עם שתי סדרות; מעבר לזה העין מתחילה ללכת לאיבוד."],
+["magnitude", "barGroup", "עמודות אופקיות מקובצות", "Paired bar", "אותו מבנה בעמודות אופקיות: עמודה לכל סדרה בכל קבוצה. גם כאן עדיף להסתפק בשתי סדרות."],
+["magnitude", "mekko", "עמודות מוערמות פרופורציונליות", "Proportional stacked bar (Marimekko)", "רוחב לכל קבוצה וחלוקה פנימית לכל רכיב, כך שאפשר להשוות גם גדלים וגם יחסים – בתנאי שאין יותר מדי חלקים."],
+["magnitude", "symProp", "סמלים פרופורציונליים", "Proportional symbol", "עיגולים או סמלים שגודלם לפי הערך. טובים להצגת פערים גדולים, לא להבדלים קטנים."],
+["magnitude", "isotype", "איזוטייפ (פיקטוגרמה)", "Isotype (pictogram)", "שורות של אייקונים, וכל אחד מייצג כמות קבועה. אפקטיבי מאוד, אבל רק עם מספרים שלמים – אין דבר כזה חצי אדם."],
+["magnitude", "lolH", "סוכרייה על מקל – אופקי", "Lollipop (horizontal)", "קו דק ונקודה בקצה במקום עמודה מלאה, כך שהעין נמשכת לערך עצמו. בגרסה האופקית נוח לקרוא גם שמות ארוכים."],
+["magnitude", "lolV", "סוכרייה על מקל – אנכי", "Lollipop (vertical)", "קו דק ונקודה בראשו במקום עמודה מלאה, כך שהעין נמשכת לערך עצמו. הגרסה האנכית מתאימה למעט פריטים עם שמות קצרים."],
+["magnitude", "radar", "מכ\"ם", "Radar", "ציר לכל משתנה, מסודרים במעגל. חוסך מקום, אבל סדר הצירים משנה את הצורה – לכן צריך לבחור אותו בכוונה."],
+["magnitude", "bullet", "תרשים קליע", "Bullet", "ערך בפועל מול יעד, על רקע של טווחי ביצוע (חלש, סביר, טוב). חלופה קומפקטית למד מחוגים."],
+["magnitude", "parallel", "קואורדינטות מקבילות", "Parallel coordinates", "צירים אנכיים זה ליד זה, וקו לכל פריט שעובר ביניהם. סדר הצירים חשוב, והדגשה של פריטים בודדים עוזרת לקרוא."],
+["spatial", "choro", "מפה כוריפלטית בסיסית", "Basic choropleth", "אזורים צבועים לפי ערך – המפה הנפוצה ביותר. כדאי להציג שיעורים (לנפש, באחוזים) ולא סכומים, ולבחור חלוקה גאוגרפית שמתאימה לנתונים."],
+["spatial", "propMap", "סמלים פרופורציונליים על מפה", "Proportional symbol map", "עיגול על כל מקום וגודלו לפי הערך. מתאים לסכומים, אבל הבדלים קטנים כמעט לא ייראו."],
+["spatial", "flowMap", "מפת זרימה", "Flow map", "קווים או חצים על מפה שמראים תנועה ממקום למקום, ועוביים לפי הנפח."],
+["spatial", "contour", "מפת קווי גובה", "Contour map", "קווים שמחברים מקומות עם אותו ערך, כמו קווי גובה במפה טופוגרפית. עם צבעים מתפצלים אפשר להראות ערכים מעל ומתחת לאפס."],
+["spatial", "eqCarto", "קרטוגרמה שוות־יחידות", "Equalised cartogram", "כל אזור הופך לצורה זהה בגודלה – משושה או ריבוע – כך שאזורים קטנים לא נבלעים. מתאים במיוחד לאזורי בחירה."],
+["spatial", "scCarto", "קרטוגרמה לפי ערך", "Scaled cartogram (value)", "מפה מעוותת שבה שטח כל אזור נקבע לפי ערך, למשל אוכלוסייה, במקום לפי גודלו האמיתי."],
+["spatial", "dotDens", "מפת צפיפות נקודות", "Dot density", "נקודה לכל אירוע או מקום. הדפוס לא תמיד ברור מאליו, אז כדאי להוסיף הערה שמצביעה עליו."],
+["spatial", "heatMap", "מפת חום", "Heat map", "רשת אחידה על המפה, צבועה לפי עוצמה. שלא כמו מפה כוריפלטית, התאים לא תלויים בגבולות מנהליים."],
+["flow", "sankey", "דיאגרמת סנקי", "Sankey", "פסים שרוחבם לפי הכמות, שמתפצלים ומתמזגים בין שלבים. מצוין כדי להראות לאן הכול הגיע בסוף תהליך מורכב."],
+["flow", "waterfallH", "מפל", "Waterfall", "מראה צעד אחר צעד איך ערך התחלתי משתנה עם כל תוספת והפחתה – למשל תקציב שעובר כמה שלבים."],
+["flow", "chord", "דיאגרמת מיתרים", "Chord", "מעגל שקשתות בתוכו מחברות בין ישויות ומראות זרימה לשני הכיוונים, ומי יוצא ברווח נטו. חזק, אבל דורש מאמץ מהקורא."],
+["flow", "network", "רשת", "Network", "צמתים וקווים שמראים מי קשור למי, וכמה סבוכה רשת הקשרים."]
+].map((a,i)=>({i,cat:a[0],ic:a[1],he:a[2],en:a[3],d:a[4]}));
+
+/* ---------- SVG icon kit (viewBox 0 0 100 100, colour = currentColor) ---------- */
+const f=n=>+n.toFixed(2);
+const r=(x,y,w,h,o=1)=>`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="currentColor" fill-opacity="${o}"/>`;
+const rs=(x,y,w,h,o=1)=>`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="currentColor" fill-opacity="${o}" stroke="var(--bg)" stroke-width="1.5"/>`;
+const c=(x,y,R,o=1)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${f(R)}" fill="currentColor" fill-opacity="${o}"/>`;
+const pl=(pts,w=2.5,o=1)=>`<polyline points="${pts}" fill="none" stroke="currentColor" stroke-opacity="${o}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const p=(d,o=1,st='')=>`<path d="${d}" fill="currentColor" fill-opacity="${o}"${st?` stroke="var(--bg)" stroke-width="${st}"`:''}/>`;
+const ps=(d,w=2,o=1)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round"/>`;
+const ln=(a,b,x,y,w=1.2)=>`<line x1="${a}" y1="${b}" x2="${x}" y2="${y}" stroke="var(--ax)" stroke-width="${w}"/>`;
+const ax=()=>ln(10,90,92,90)+ln(10,8,10,90);
+const arc=(cx,cy,r0,r1,a0,a1)=>{const P=(R,a)=>f(cx+R*Math.sin(a))+' '+f(cy-R*Math.cos(a));const lg=a1-a0>Math.PI?1:0;return `M${P(r1,a0)}A${r1} ${r1} 0 ${lg} 1 ${P(r1,a1)}`+(r0?`L${P(r0,a1)}A${r0} ${r0} 0 ${lg} 0 ${P(r0,a0)}Z`:`L${cx} ${cy}Z`)};
+const OP=[1,.7,.45,.28,.16];
+const ring=(v,r0,r1,cx=50,cy=50,s=0,span=Math.PI*2)=>{const t=v.reduce((a,b)=>a+b,0);let a=s;return v.map((x,i)=>{const b=a+x/t*span,d=arc(cx,cy,r0,r1,a,b);a=b;return p(d,OP[i%5],1.5)}).join('')};
+const BLOB='M20 30C25 12 50 10 62 18C78 12 92 28 86 46C94 62 80 86 60 82C46 92 24 88 20 70C8 58 10 40 20 30Z';
+const VOR=[[10,10,45,10,40,38,10,45],[45,10,90,10,90,30,62,42,40,38],[10,45,40,38,50,60,30,90,10,90],[40,38,62,42,70,65,50,60],[62,42,90,30,90,72,70,65],[50,60,70,65,90,72,90,90,30,90]];
+const poly=(a,o)=>`<polygon points="${a.join(' ')}" fill="currentColor" fill-opacity="${o}" stroke="var(--bg)" stroke-width="1.5"/>`;
+let uid=0;
+const clip=inner=>{const id='k'+(++uid);return `<clipPath id="${id}"><path d="${BLOB}"/></clipPath><g clip-path="url(#${id})">${inner}</g><path d="${BLOB}" fill="none" stroke="var(--ax)" stroke-width="1.2"/>`};
+const rng=s=>()=>(s=(s*9301+49297)%233280)/233280;
+const hex=(x,y,R)=>Array.from({length:6},(_,k)=>{const a=Math.PI/3*k+Math.PI/6;return f(x+R*Math.cos(a))+','+f(y+R*Math.sin(a))}).join(' ');
+const person=(x,y,o=1)=>c(x,y,2.4,o)+`<rect x="${x-2.6}" y="${y+3}" width="5.2" height="8" rx="2" fill="currentColor" fill-opacity="${o}"/>`;
+const sorted=[70,60,52,44,36,28,20];
+
+const I={
+barDiv:()=>ln(50,6,50,94)+[30,18,-12,24,-30,8,-20].map((v,i)=>r(v>0?50:50+v,10+i*11.5,Math.abs(v),8,v>0?1:.5)).join(''),
+barDivSt:()=>ln(50,6,50,94)+[[10,15,10,25,20],[5,20,15,20,20],[20,20,10,15,10],[8,12,20,25,15],[15,25,10,18,12],[4,10,12,30,24]].map((row,i)=>{let x=50-(row[0]+row[1]+row[2]/2)*.9;return row.map((w,j)=>{const s=r(x,12+i*13,w*.9,9,[1,.55,.18,.55,1][j]);x+=w*.9;return s}).join('')}).join(''),
+spine:()=>ln(50,6,50,94)+[[38,42],[28,50],[44,34],[24,56],[34,46],[48,30]].map((v,i)=>r(50-v[0],12+i*13,v[0],9,1)+r(50,12+i*13,v[1],9,.4)).join(''),
+surplus:()=>{const pts='10,50 20,34 30,30 40,42 50,56 60,70 70,62 80,44 90,36';return ln(8,50,92,50)+`<clipPath id="ab${++uid}"><rect x="0" y="0" width="100" height="50"/></clipPath>`+p(`M10 50L${pts}L90 50Z`,.85).replace('/>',` clip-path="url(#ab${uid})"/>`)+`<clipPath id="be${uid}"><rect x="0" y="50" width="100" height="50"/></clipPath>`+p(`M10 50L${pts}L90 50Z`,.35).replace('/>',` clip-path="url(#be${uid})"/>`)+pl(pts,2)},
+scatter:()=>ax()+[[18,78],[24,70],[30,72],[35,60],[40,64],[46,52],[52,55],[56,44],[62,46],[66,38],[72,34],[78,28],[84,22],[28,60],[60,58],[74,42],[44,70],[86,30],[20,64],[50,40]].map(a=>c(a[0],a[1],2.8,.85)).join(''),
+lineCol:()=>ax()+[30,45,38,55,48,62].map((h,i)=>r(16+i*12.5,90-h,8,h,.45)).join('')+pl('20,40 32,52 45,30 57,36 70,22 82,28',2.5),
+conScatter:()=>{const a=[[18,80],[28,72],[34,58],[46,60],[52,44],[66,48],[72,30],[86,22]];return ax()+pl(a.join(' '),2,.6)+a.map(q=>c(q[0],q[1],3)).join('')},
+bubble:()=>ax()+[[24,74,6],[36,60,11],[52,66,5],[56,42,14],[76,30,9],[80,58,4],[30,40,4]].map(q=>c(q[0],q[1],q[2],.55)).join(''),
+xyHeat:()=>{let s='';for(let i=0;i<6;i++)for(let j=0;j<6;j++)s+=rs(10+j*13.5,10+i*13.5,13.5,13.5,f(.1+((i*7+j*3+i*j)%10)/11));return s},
+line:()=>ax()+pl('12,70 22,62 32,66 42,48 52,52 62,36 72,40 82,24 90,28',2.6)+pl('12,80 22,78 32,72 42,74 52,66 62,68 72,58 82,60 90,52',2.2,.45),
+colTime:()=>ax()+[30,34,28,40,46,42,50,56,52,60,66,58,70,74,68,78].map((h,i)=>r(13+i*4.9,90-h,3.6,h)).join(''),
+colLineTime:()=>ax()+[30,34,28,40,46,42,50,56,52,60,66,58].map((h,i)=>r(13+i*6.5,90-h,4.6,h,.45)).join('')+pl('15,40 28,46 41,34 54,38 67,24 80,30 88,22',2.4),
+candle:()=>ax()+[[60,40,30,70],[46,30,24,54],[36,50,30,58],[50,28,20,60],[30,44,22,50],[40,26,18,48],[30,20,14,38],[22,34,16,40]].map((q,i)=>{const x=16+i*9.5,t=Math.min(q[0],q[1]),h=Math.abs(q[0]-q[1]);return `<line x1="${x+3}" y1="${q[2]}" x2="${x+3}" y2="${q[3]}" stroke="currentColor" stroke-width="1.2"/>`+r(x,t,6,h,q[1]<q[0]?1:.4)}).join(''),
+slope:()=>ln(22,10,22,90)+ln(78,10,78,90)+[[30,18,1],[44,34,.7],[56,62,.45],[70,48,.7],[82,78,.45]].map(q=>pl(`22,${q[0]} 78,${q[1]}`,2.2,q[2])+c(22,q[0],3,q[2])+c(78,q[1],3,q[2])).join(''),
+area:()=>ax()+p('M10 90L10 60L26 54L42 58L58 40L74 34L90 22L90 90Z',.25)+p('M10 90L10 72L26 68L42 70L58 58L74 54L90 46L90 90Z',.5)+p('M10 90L10 82L26 80L42 82L58 76L74 74L90 70L90 90Z',.9),
+fan:()=>ax()+p('M55 50L90 18L90 82Z',.18)+p('M55 50L90 32L90 66Z',.35)+pl('12,72 22,64 30,68 40,56 48,58 55,50',2.6)+ps('M55 50L90 48',2,.9).replace('/>',' stroke-dasharray="3 3"/>'),
+conScatterT:()=>{const a=[[16,82],[24,76],[30,66],[40,64],[48,52],[58,50],[64,40],[74,36],[82,24]];return ax()+pl(a.join(' '),1.6,.6)+a.map((q,i)=>c(q[0],q[1],2.6,.35+i*.08)).join('')},
+calendar:()=>{const g=rng(7);let s='';for(let i=0;i<7;i++)for(let j=0;j<12;j++)s+=r(8+j*7.1,24+i*7.6,6.1,6.6,f(.1+g()*.9*(i>4?.4:1)));return s},
+priestley:()=>ln(10,92,92,92)+[[10,30],[20,45],[34,26],[40,40],[54,30],[62,26],[70,20]].map((q,i)=>r(q[0],10+i*11.5,q[1],7,i%2?.55:1)).join(''),
+circlesTime:()=>[22,42,62,82].map((y,i)=>ln(8,y,92,y,.8)+[[18,4],[30,8],[44,3],[58,10],[72,5],[84,7]].map((q,j)=>c(q[0]+((i*7+j*5)%9)-4,y,q[1]*(1-((i+j)%3)*.25),.5)).join('')).join(''),
+seismo:()=>ln(8,50,92,50)+Array.from({length:27},(_,i)=>{const h=[4,6,3,8,30,12,5,3,6,4,9,22,36,14,6,4,3,5,7,4,18,9,4,3,6,3,4][i];return `<line x1="${11+i*3}" y1="${50-h}" x2="${11+i*3}" y2="${50+h*.8}" stroke="currentColor" stroke-width="1.6"/>`}).join(''),
+barOrd:()=>ln(10,6,10,94)+sorted.map((v,i)=>r(10,10+i*11.5,v+10,8,i?.55:1)).join(''),
+colOrd:()=>ln(6,90,94,90)+sorted.map((v,i)=>r(10+i*11.5,90-v-10,8,v+10,i?.55:1)).join(''),
+symOrd:()=>{let x=10;return [17,13,10,8,6,4.5,3.5].map((R,i)=>{x+=R;const s=c(x,50,R,i?.55:1);x+=R+2;return s}).join('')},
+dotStrip:()=>[18,34,50,66,82].map((y,i)=>ln(10,y,90,y,.8)+[20,38,55,74].map((x,j)=>c(x+((i*11+j*7)%14)-7,y,3.2,j===(i%4)?1:.35)).join('')).join(''),
+slopeRank:()=>ln(22,10,22,90)+ln(78,10,78,90)+[[18,62,1],[34,18,.55],[50,78,.55],[66,34,.55],[82,50,.55]].map(q=>pl(`22,${q[0]} 78,${q[1]}`,2.2,q[2])+c(22,q[0],3,q[2])+c(78,q[1],3,q[2])).join(''),
+lolH:()=>ln(10,6,10,94)+sorted.map((v,i)=>`<line x1="10" y1="${14+i*11.5}" x2="${v+16}" y2="${14+i*11.5}" stroke="currentColor" stroke-width="2"/>`+c(v+16,14+i*11.5,4)).join(''),
+lolV:()=>ln(6,90,94,90)+sorted.map((v,i)=>`<line x1="${14+i*11.5}" y1="90" x2="${14+i*11.5}" y2="${84-v}" stroke="currentColor" stroke-width="2"/>`+c(14+i*11.5,84-v,4)).join(''),
+bump:()=>{const R=[[1,2,1,3,4],[2,1,3,1,1],[3,4,2,2,3],[4,3,4,4,2]];return R.map((row,k)=>{const pts=row.map((v,j)=>[14+j*18,12+v*16]);return pl(pts.join(' '),2.4,OP[k])+pts.map(q=>c(q[0],q[1],3.4,OP[k])).join('')}).join('')},
+hist:()=>ax()+[8,18,34,52,66,60,44,28,14,6].map((h,i)=>r(12+i*7.9,90-h,7.1,h)).join(''),
+box:()=>[[30,80,48,64,56],[18,70,32,52,40],[40,88,56,74,64],[24,62,36,50,44]].map((q,i)=>{const x=22+i*19;return `<line x1="${x}" y1="${q[0]}" x2="${x}" y2="${q[1]}" stroke="currentColor" stroke-width="1.4"/>`+r(x-6,q[2],12,q[3]-q[2],.55)+`<line x1="${x-6}" y1="${q[4]}" x2="${x+6}" y2="${q[4]}" stroke="var(--bg)" stroke-width="2"/>`}).join('')+ln(8,92,92,92),
+violin:()=>[[25,14,9],[50,10,14],[75,18,7]].map(q=>{const [x,w,u]=q;return p(`M${x} 12C${x+u} 30 ${x+w} 46 ${x+w*.6} 62C${x+w*.3} 74 ${x+4} 82 ${x} 90C${x-4} 82 ${x-w*.3} 74 ${x-w*.6} 62C${x-w} 46 ${x-u} 30 ${x} 12Z`,.6)+`<line x1="${x-3}" y1="56" x2="${x+3}" y2="56" stroke="var(--bg)" stroke-width="2"/>`}).join(''),
+pyramid:()=>ln(50,6,50,94)+[6,12,18,22,26,30,32,34,36].map((w,i)=>r(50-w,10+i*9,w,7.5)+r(50,10+i*9,w*(.92+(i%3)*.06),7.5,.45)).join(''),
+dotStripD:()=>[22,50,78].map((y,i)=>ln(8,y,92,y,.8)+[14,22,26,30,33,36,40,42,46,50,55,61,70,84].map((x,j)=>c(x+((i*5+j*3)%7)-3,y,3,.4)).join('')).join(''),
+dotPlot:()=>[[20,70],[30,84],[16,52],[40,76],[26,60],[46,88]].map((q,i)=>{const y=14+i*13.5;return `<line x1="${q[0]}" y1="${y}" x2="${q[1]}" y2="${y}" stroke="var(--ax)" stroke-width="2"/>`+c(q[0],y,4,.45)+c(q[1],y,4)}).join(''),
+barcode:()=>[20,40,60,80].map((y,i)=>Array.from({length:16},(_,j)=>{const x=12+((j*37+i*13)%76);return `<line x1="${x}" y1="${y-7}" x2="${x}" y2="${y+7}" stroke="currentColor" stroke-opacity="${j===i*3?1:.4}" stroke-width="${j===i*3?2.4:1.4}"/>`}).join('')).join(''),
+cumul:()=>ax()+ln(10,90,90,10,.8).replace('stroke-width','stroke-dasharray="2 3" stroke-width')+ps('M10 90C40 88 60 80 72 60C80 44 84 24 90 10',2.8),
+colStack:()=>ax()+[[30,20,10],[34,18,14],[26,24,12],[40,20,10],[36,26,8],[44,22,12]].map((q,i)=>{let y=90;return q.map((h,j)=>{y-=h;return rs(14+i*13,y,10,h,OP[j])}).join('')}).join(''),
+mekko:()=>{let x=10;return [[26,[.5,.3,.2]],[14,[.3,.4,.3]],[30,[.6,.25,.15]],[20,[.2,.45,.35]]].map(q=>{let y=10;const s=q[1].map((h,j)=>{const t=rs(x,y,q[0],h*80,OP[j]);y+=h*80;return t}).join('');x+=q[0];return s}).join('')},
+pie:()=>ring([45,25,18,12],0,40),
+donut:()=>ring([45,25,18,12],22,40),
+treemap:()=>[[10,10,46,50,1],[10,60,46,30,.7],[56,10,34,36,.55],[56,46,20,44,.4],[76,46,14,24,.28],[76,70,14,20,.16]].map(q=>rs(...q)).join(''),
+voronoi:()=>VOR.map((a,i)=>poly(a,OP[(i*2)%5])).join('')+[[24,24],[68,22],[24,68],[54,50],[78,52],[62,78]].map(q=>c(q[0],q[1],1.6,1).replace('currentColor','var(--bg)')).join(''),
+sunburst:()=>ring([50,30,20],12,27)+ring([20,18,12,16,14,10,10],29,44).replace(/fill-opacity="[\d.]+"/g,(m,o)=>'fill-opacity="'+[.85,.6,.45,.35,.25,.6,.35][(o/40|0)%7]+'"'),
+arc:()=>ring([38,26,20,10,6],22,42,50,70,-Math.PI/2,Math.PI),
+gridplot:()=>{let s='';for(let k=0;k<100;k++)s+=r(10+(k%10)*8,10+Math.floor(k/10)*8,7,7,k<37?1:.15);return s},
+venn:()=>c(38,40,24,.35)+c(62,40,24,.35)+c(50,62,24,.35),
+waterfall:()=>{const st=[[0,40],[40,55],[55,45],[45,65],[65,53],[0,53]];return ln(6,88,94,88)+st.map((q,i)=>{const lo=Math.min(q[0],q[1]),hi=Math.max(q[0],q[1]);return r(10+i*13.6,88-hi,10,hi-lo,i===5||i===0?1:(q[1]<q[0]?.3:.6))}).join('')},
+column:()=>ln(6,90,94,90)+[40,62,34,72,50,58].map((h,i)=>r(12+i*13.5,90-h,9,h)).join(''),
+bar:()=>ln(10,6,10,94)+[40,62,34,72,50,58].map((w,i)=>r(10,12+i*13,w,8)).join(''),
+colGroup:()=>ln(6,90,94,90)+[[40,30],[62,50],[34,44],[70,56]].map((q,i)=>r(12+i*20,90-q[0],7,q[0])+r(19+i*20,90-q[1],7,q[1],.45)).join(''),
+barGroup:()=>ln(10,6,10,94)+[[40,30],[62,50],[34,44],[70,56]].map((q,i)=>r(10,12+i*20,q[0],7)+r(10,19+i*20,q[1],7,.45)).join(''),
+symProp:()=>c(30,50,20,.6)+c(64,50,12,.6)+c(84,50,6,.6),
+isotype:()=>[[8,1],[5,.7],[3,.45]].map((q,i)=>Array.from({length:q[0]},(_,j)=>person(14+j*10,18+i*26,q[1])).join('')).join(''),
+radar:()=>{const P=(v,k)=>{const a=Math.PI*2/6*k;return f(50+v*Math.sin(a))+','+f(50-v*Math.cos(a))};let s='';[14,28,40].forEach(R=>s+=`<polygon points="${[0,1,2,3,4,5].map(k=>P(R,k)).join(' ')}" fill="none" stroke="var(--ax)" stroke-width="1"/>`);for(let k=0;k<6;k++)s+=ln(50,50,...P(40,k).split(','),1);const d=[36,24,30,16,34,26].map((v,k)=>P(v,k)).join(' ');return s+`<polygon points="${d}" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="2"/>`},
+bullet:()=>[[62,78],[44,52],[74,66]].map((q,i)=>{const y=16+i*26;return r(10,y,80,16,.12)+r(10,y,58,16,.12)+r(10,y,36,16,.12)+`<rect x="10" y="${y+5}" width="${q[0]}" height="6" fill="var(--void)"/>`+`<line x1="${10+q[1]}" y1="${y+1}" x2="${10+q[1]}" y2="${y+15}" stroke="var(--acc)" stroke-width="2.6"/>`}).join(''),
+parallel:()=>[12,31,50,69,88].map(x=>ln(x,10,x,90)).join('')+[[[20,60,30,70,40],.35],[[50,30,70,40,60],.35],[[80,50,20,30,75],.35],[[35,20,55,80,25],1]].map(q=>pl(q[0].map((v,k)=>`${12+k*19},${v+5}`).join(' '),q[1]===1?2.6:1.8,q[1])).join(''),
+choro:()=>clip(VOR.map((a,i)=>poly(a,[.85,.3,.55,.15,.7,.4][i])).join('')),
+propMap:()=>`<path d="${BLOB}" fill="currentColor" opacity=".12"/>`+`<path d="${BLOB}" fill="none" stroke="var(--ax)" stroke-width="1.2"/>`+[[34,36,9],[62,30,5],[56,58,12],[30,68,4],[76,50,6]].map(q=>c(q[0],q[1],q[2],.55)).join(''),
+flowMap:()=>`<path d="${BLOB}" fill="currentColor" opacity=".12"/>`+`<path d="${BLOB}" fill="none" stroke="var(--ax)" stroke-width="1.2"/>`+c(30,62,3.5)+[['M30 62Q40 30 64 28',4],['M30 62Q56 52 76 54',2.5],['M30 62Q46 82 58 76',1.5]].map(q=>ps(q[0],q[1],.8)).join('')+c(64,28,2.5,.7)+c(76,54,2.5,.7)+c(58,76,2.5,.7),
+contour:()=>[[1,.12],[.74,.25],[.5,.45],[.28,.8]].map(q=>`<path d="${BLOB}" transform="translate(50 50) scale(${q[0]}) translate(-50 -50)" fill="currentColor" style="fill-opacity:${q[1]}" stroke="currentColor" stroke-opacity=".7" stroke-width="${1/q[0]}"/>`).join(''),
+eqCarto:()=>{let s='';const g=rng(3);for(let i=0;i<6;i++)for(let j=0;j<6;j++){if((i===0||i===5)&&(j<1||j>4))continue;const x=18+j*12.8+(i%2)*6.4,y=18+i*11.1;s+=`<polygon points="${hex(x,y,7)}" fill="currentColor" fill-opacity="${f(.15+g()*.85)}" stroke="var(--bg)" stroke-width="1.2"/>`}return s},
+scCarto:()=>[[10,14,36,36,.8],[46,10,22,22,.5],[68,18,20,20,.3],[46,32,14,14,.2],[20,50,26,26,.45],[46,46,40,40,.65],[60,32,10,10,.15]].map(q=>rs(...q)).join(''),
+dotDens:()=>{const g=rng(11);let s=`<path d="${BLOB}" fill="none" stroke="var(--ax)" stroke-width="1.2"/>`;for(let k=0;k<260&&s.length<9000;k++){const x=14+g()*74,y=14+g()*74,dx=(x-46)/34,dy=(y-50)/34,dx2=(x-66)/16,dy2=(y-36)/12;if(dx*dx+dy*dy<1&&(g()<.35||dx2*dx2+dy2*dy2<1||(x-36)**2+(y-66)**2<120))s+=c(x,y,1.3,.8)}return s},
+heatMap:()=>{let s='';for(let i=0;i<10;i++)for(let j=0;j<10;j++){const x=10+j*8,y=10+i*8,d=Math.hypot(x-60,y-40)/50,e=Math.hypot(x-30,y-70)/40;s+=r(x,y,8.4,8.4,f(Math.max(.08,1-Math.min(d,e)*1.2)))}return clip(s)},
+sankey:()=>{const B=(a,b,cc,d,o)=>p(`M16 ${a}C50 ${a} 50 ${cc} 84 ${cc}L84 ${d}C50 ${d} 50 ${b} 16 ${b}Z`,o);return B(10,26,10,26,.4)+B(26,40,38,52,.3)+B(44,52,26,34,.3)+B(52,66,52,66,.4)+B(66,70,72,76,.25)+B(74,88,76,90,.4)+r(10,10,6,30)+r(10,44,6,26,.7)+r(10,74,6,14,.45)+r(84,10,6,24)+r(84,38,6,28,.7)+r(84,72,6,18,.45)},
+waterfallH:()=>{const st=[[0,40],[40,58],[58,46],[46,70],[70,60],[0,60]];return ln(12,6,12,94)+st.map((q,i)=>{const lo=Math.min(q[0],q[1]),hi=Math.max(q[0],q[1]);return r(12+lo*1.1,10+i*13.6,(hi-lo)*1.1,9,i===5||i===0?1:(q[1]<q[0]?.3:.6))}).join('')},
+chord:()=>{const a=[0,1.9,3.3,4.6,Math.PI*2],m=k=>(a[k]+a[k+1])/2,pt=(t,R=34)=>f(50+R*Math.sin(t))+' '+f(50-R*Math.cos(t));let s=[0,1,2,3].map(k=>p(arc(50,50,36,43,a[k]+.06,a[k+1]-.06),OP[k])).join('');[[0,2,.45],[0,1,.3],[1,3,.3],[2,3,.25],[0,3,.2]].forEach(q=>{const t1=m(q[0]),t2=m(q[1]);s+=p(`M${pt(t1-.3)}Q50 50 ${pt(t2+.25)}A34 34 0 0 1 ${pt(t2-.25)}Q50 50 ${pt(t1+.3)}A34 34 0 0 1 ${pt(t1-.3)}Z`,q[2])});return s},
+network:()=>{const N=[[50,50,6],[24,26,4],[78,22,4],[20,70,3.5],[76,74,5],[48,16,3],[86,48,3],[40,84,3],[12,46,3]],E=[[0,1],[0,2],[0,3],[0,4],[1,5],[2,5],[2,6],[4,6],[3,7],[4,7],[1,8],[3,8]];return E.map(e=>`<line x1="${N[e[0]][0]}" y1="${N[e[0]][1]}" x2="${N[e[1]][0]}" y2="${N[e[1]][1]}" stroke="currentColor" stroke-opacity=".4" stroke-width="1.4"/>`).join('')+N.map((n,i)=>c(n[0],n[1],n[2],i?.75:1)).join('')}
+};
+const STAR='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.3 4.7 12 6 7.3 7.3 6 12 4.7 7.3 0 6 4.7 4.7Z" fill="#44F076"/></svg>';
+const CM=Object.fromEntries(CATS.map(x=>[x.id,x]));
+const esc=t=>String(t).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+const lift=t=>t.replace(/fill-opacity="([\d.]+)"/g,(m,o)=>`fill-opacity="${f(.35+.65*o)}"`);
+const svg=(ic,x,label='')=>`<svg class="ic" viewBox="0 0 100 100" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${lift((I[ic]||(()=>''))())}</svg>`;
+const cv=x=>`--c:${x.c};--f:${x.f};--cd:${x.cd};--ci:${x.ci}`;
+/* ---------- AI prompts ---------- */
+const PR={"barDiv": ["n", "צור תרשים עמודות אופקיות עם ערכים חיוביים ושליליים סביב קו אפס. צבע אחד לחיובי ואחר לשלילי (Invert if negative), מיון מהגבוה לנמוך, ותוויות הקטגוריות מחוץ לעמודות כדי שלא יתנגשו בהן."], "barDivSt": ["w", "צור תרשים עמודות אופקיות מוערמות מתפצל לתוצאות סקר: הפוך את ערכי \"לא מסכים\" ו\"מאוד לא מסכים\" לשליליים כדי שייערמו משמאל לקו האפס, ופצל את \"ניטרלי\" לחצי בכל צד. פורמט מספרים שמציג ערך מוחלט (0%;0%), גוונים מתפצלים מצבע אחד לשני, ומקרא בסדר הסקאלה."], "spine": ["w", "צור תרשים שדרה: עמודות אופקיות מוערמות שבהן רכיב אחד ([למשל גברים]) מוצג כערך שלילי משמאל לאפס והשני חיובי מימין. פורמט מספרים מוחלט (0;0), שני צבעים מנוגדים, ותווית ערך בכל צד."], "surplus": ["w", "צור תרשים של [הסדרה] מול קו בסיס אפס, עם מילוי בצבע אחד מעל הבסיס ובצבע אחר מתחתיו. בנה זאת משתי סדרות שטח – אחת עם הערכים החיוביים בלבד ואחת עם השליליים בלבד – והקו עצמו מעליהן."], "scatter": ["n", "צור תרשים פיזור: [משתנה X] בציר האופקי ו[משתנה Y] בציר האנכי, נקודה לכל [יחידה]. כותרות צירים עם יחידות, קו מגמה רק אם הקשר ברור, ותווית שם רק ל־3–5 נקודות מעניינות."], "lineCol": ["n", "צור תרשים משולב: [הכמות] כעמודות על הציר הראשי ו[השיעור או האחוז] כקו על ציר משני. ציין יחידות בשני הצירים וצבע כל ציר כמו הסדרה שלו, כדי שיהיה ברור מה שייך למה."], "conScatter": ["n", "צור תרשים פיזור עם קווים מחברים (Scatter with Straight Lines and Markers): [X] מול [Y], נקודה לכל תקופה, מחוברות לפי סדר הזמן. תייג את נקודת ההתחלה ונקודת הסיום בשנה שלהן."], "bubble": ["n", "צור תרשים בועות: [X] בציר האופקי, [Y] בציר האנכי, וגודל הבועה לפי [המשתנה השלישי]. שקיפות של כ־30% כדי שחפיפות ייראו, ומקרא שמסביר מה גודל הבועה מייצג."], "xyHeat": ["w", "צור מפת חום: טבלה שבה [קטגוריה א] בשורות ו[קטגוריה ב] בעמודות, והערכים צבועים בעיצוב מותנה עם סולם של צבע אחד (בהיר = נמוך, כהה = גבוה). הצג את המספר בכל תא והוסף מקרא לסולם."], "line": ["n", "צור תרשים קו של [המדד] לאורך [התקופה]. עד 4 קווים, הקו החשוב בצבע בולט והשאר באפור, ותווית שם בקצה כל קו במקום מקרא. אם הנתונים לא סדירים – הוסף סמנים לנקודות."], "colTime": ["n", "צור תרשים עמודות אנכיות של [המדד] לפי [התקופה], סדרה אחת בלבד. ציר אנכי שמתחיל ב־0, רווח קטן בין העמודות, וצבע בולט רק לתקופה שמעניינת."], "colLineTime": ["n", "צור תרשים משולב לאורך זמן: [הכמות] כעמודות ו[השיעור] כקו על ציר משני, עם ציר זמן משותף. ציין יחידות לכל ציר."], "candle": ["n", "צור תרשים מניה (Open-High-Low-Close) לפי ימים. סדר העמודות בטבלה חייב להיות: תאריך, פתיחה, גבוה, נמוך, סגירה. ימי עלייה בצבע אחד וימי ירידה בצבע אחר."], "slope": ["w", "צור תרשים שיפוע: תרשים קו עם שתי נקודות זמן בלבד ([התחלה] ו[סוף]) וקו לכל [פריט]. תוויות שם וערך בשני הקצוות, בלי ציר אנכי ובלי קווי רשת, והקווים החשובים בצבע בולט."], "area": ["n", "צור תרשים שטח מוערם של [המדד] לאורך זמן, עד 4 רכיבים. הרכיב היציב ביותר בתחתית ותווית ישירה על כל שכבה. שים לב: הסך הכולל קריא, אבל שינוי ברכיבים העליונים קשה לקריאה."], "fan": ["w", "צור תרשים מניפה: קו של הנתונים בפועל, ומהנקודה האחרונה תחזית עם רצועות אי־ודאות. בנה זאת כתרשים שטח מוערם עם סדרה תחתונה שקופה (הגבול התחתון) ורצועות שמתבהרות כלפי חוץ, וקו התחזית המרכזי מקווקו."], "conScatterT": ["n", "צור תרשים פיזור מחובר לאורך זמן: [X] מול [Y], נקודה לכל שנה, מחוברות לפי הסדר. תייג כמה שנות מפתח וסמן בחץ או בהערה את כיוון ההתקדמות."], "calendar": ["w", "צור מפת חום בתבנית לוח שנה: שבועות בעמודות וימי השבוע (א׳–ש׳) בשורות, הערך היומי של [המדד] בכל תא, ועיצוב מותנה בסולם של צבע אחד. בלי מספרים בתאים, עם מקרא לסולם."], "priestley": ["w", "צור ציר זמן פריסטלי (בסגנון גאנט): תרשים עמודות אופקיות מוערמות שבו הסדרה הראשונה היא תאריך ההתחלה (מוסתרת, ללא מילוי) והשנייה היא משך הזמן. שורה לכל [פריט] וציר תאריכים למעלה."], "circlesTime": ["w", "צור ציר זמן עיגולים: תרשים בועות שבו X הוא התאריך, Y הוא מספר הקטגוריה (1, 2, 3…) כדי שלכל קטגוריה תהיה שורה משלה, וגודל הבועה לפי [הערך]. שקיפות לבועות ושמות הקטגוריות כתוויות בצד."], "seismo": ["w", "צור סייסמוגרמה: תרשים עמודות אנכיות דקות מאוד (רווח מינימלי) לאורך ציר זמן, עם ערכים חיוביים ושליליים סביב קו אפס. צבע אחד, בלי קווי רשת, ותוויות רק לקפיצות הגדולות."], "barOrd": ["n", "צור תרשים עמודות אופקיות של [המדד] לפי [פריט], ממוין מהגבוה לנמוך (הגבוה למעלה). ציר שמתחיל ב־0, תווית ערך בקצה כל עמודה, הכול באפור ו[הפריט החשוב] בצבע בולט."], "colOrd": ["n", "צור תרשים עמודות אנכיות של [המדד] לפי [פריט], ממוין מהגבוה לנמוך. ציר שמתחיל ב־0, תווית ערך מעל כל עמודה, ו[הפריט החשוב] בצבע בולט."], "symOrd": ["w", "צור סמלים פרופורציונליים ממוינים: תרשים בועות שבו X הוא המקום בדירוג (1, 2, 3…), Y קבוע, וגודל הבועה לפי [הערך]. תווית שם וערך לכל בועה – אי אפשר להשוות שטחי עיגולים בדיוק."], "dotStrip": ["w", "צור רצועות נקודות: תרשים פיזור שבו X הוא [הערך] ו־Y הוא מספר הקטגוריה (שורה לכל קטגוריה), נקודה לכל [פריט]. [הפריט החשוב] בצבע בולט בכל שורה, והשאר באפור."], "slopeRank": ["w", "צור תרשים שיפוע של דירוג: תרשים קו עם שתי נקודות ([לפני] ו[אחרי]), קו לכל פריט, וציר אנכי הפוך כך שמקום 1 למעלה. תוויות שם ומקום בשני הקצוות, והדגשה של מי שעלה או ירד הכי הרבה."], "lolH": ["w", "צור תרשים סוכרייה על מקל אופקי: לכל [פריט] קו דק מ־0 עד הערך ועיגול בקצה. בנה זאת כתרשים פיזור עם קווי שגיאה אופקיים (Error Bars) של מינוס 100% כ\"מקל\". מיון מהגבוה לנמוך ותווית ערך ליד כל עיגול."], "lolV": ["w", "צור תרשים סוכרייה על מקל אנכי: לכל [פריט] קו דק מ־0 עד הערך ועיגול בראשו. בנה זאת כתרשים קו עם סמנים בלבד (בלי קו) וקווי שגיאה אנכיים של מינוס 100% כ\"מקל\". מיון מהגבוה לנמוך."], "bump": ["w", "צור תרשים מקומות (Bump): תרשים קו עם סמנים של המקום בדירוג של כל [פריט] לאורך [התקופות], עם ציר אנכי הפוך (מקום 1 למעלה) ובלי קווי רשת. תווית שם בקצה כל קו; עד 5–6 קווים בצבע והשאר באפור."], "hist": ["n", "צור היסטוגרמה (Histogram מובנה) של [המדד]. רוחב סל עגול והגיוני (למשל 10, 50 או 100), רווח מינימלי בין העמודות, וכותרות צירים: הטווח בציר האופקי ומספר המקרים באנכי."], "box": ["n", "צור תרשים קופסה (Box & Whisker) של [המדד] לכל [קבוצה], עם חציון, רבעונים וחריגים. הוסף שורת הסבר מתחת לתרשים: \"הקופסה = 50% האמצעיים, הקו = החציון\"."], "violin": ["c", "צור תרשים כינור של [המדד] לכל [קבוצה], עם סימון חציון בתוך כל כינור. אותו רוחב מרבי לכל הכינורות ואותו ציר ערכים לכולם."], "pyramid": ["w", "צור פירמידת אוכלוסין: תרשים עמודות אופקיות עם רוחב רווח 0 וחפיפה של 100%, קבוצות הגיל בציר האנכי (הצעירות למטה), גברים כערכים שליליים משמאל ונשים כחיוביים מימין. פורמט מספרים מוחלט (0;0) ושני צבעים."], "dotStripD": ["w", "צור רצועת נקודות של התפלגות: תרשים פיזור שבו X הוא [הערך] ו־Y קבוע לכל קבוצה, נקודה לכל תצפית, שקיפות של 40% והסטה אנכית אקראית קטנה (jitter) כדי שנקודות זהות לא יסתירו זו את זו."], "dotPlot": ["w", "צור תרשים נקודות של טווח: לכל [קטגוריה] שתי נקודות – מינימום ומקסימום (או \"לפני\" ו\"אחרי\") – מחוברות בקו. בנה כתרשים פיזור עם שתי סדרות וקווי High-Low או קווי שגיאה ביניהן, ומיין לפי הפער."], "barcode": ["w", "צור תרשים ברקוד: שורה לכל [קבוצה] ובה קו אנכי קצר לכל תצפית במיקום הערך שלה. בנה כתרשים פיזור עם סמן מסוג קו אנכי ושקיפות של 50%, והדגש תצפית אחת או שתיים בצבע."], "cumul": ["w", "צור עקומה מצטברת (עקומת לורנץ): מיין את [היחידות] מהקטן לגדול, חשב אחוז מצטבר של היחידות ואחוז מצטבר של [המדד], ושרטט תרשים פיזור עם קו. הוסף קו אלכסוני של שוויון מלא להשוואה, ושני הצירים 0–100%."], "colStack": ["n", "צור תרשים עמודות מוערמות של [המדד] לפי [תקופה או קבוצה], עד 4 רכיבים. הרכיב החשוב בתחתית (כך שיהיה לו בסיס משותף להשוואה) ותוויות ישירות על השכבות. אם החלוקה חשובה יותר מהסך – עבור לעמודות מוערמות 100%."], "mekko": ["c", "צור תרשים Marimekko: רוחב כל עמודה לפי [גודל הקבוצה], והחלוקה בתוכה לפי [הרכיבים] באחוזים. תוויות הקבוצות מתחת, ותוויות הרכיבים בתוך המלבנים כשהם גדולים מספיק."], "pie": ["n", "צור תרשים עוגה של [החלוקה], עד 5 פלחים (קבץ את השאר ל\"אחר\"). הפלח הגדול מתחיל בשעה 12, תוויות שם ואחוז ישירות על הפלחים, בלי מקרא ובלי תלת־ממד."], "donut": ["n", "צור תרשים סופגנייה של [החלוקה], עד 5 פלחים. במרכז – הסך הכולל או הנתון המרכזי בגדול, ותוויות אחוז ישירות על הטבעת."], "treemap": ["n", "צור תרשים מפת עץ (Treemap) של [המדד] לפי [קטגוריה ראשית] ו[תת־קטגוריה]. צבע לפי הקטגוריה הראשית, תוויות שם וערך, ופריטים זעירים מקובצים ל\"אחר\"."], "voronoi": ["c", "צור דיאגרמת וורונוי מנקודות [X,Y]: כל תא מכיל את השטח הקרוב לנקודה שלו יותר מלכל נקודה אחרת. צבע את התאים לפי [הערך], הצג את הנקודות עצמן, ותחום את הדיאגרמה במסגרת."], "sunburst": ["n", "צור תרשים קרני שמש (Sunburst) של [המדד] לפי היררכיה: [רמה 1] במרכז ו[רמה 2] בטבעת החיצונית. 2–3 רמות לכל היותר, וצבע לפי רמה 1."], "arc": ["w", "צור תרשים קשת (חצי עיגול) לתוצאות [ההצבעה]: תרשים סופגנייה עם סדרה נוספת ששווה לסך הכולל, מסובב ב־270° כשהסדרה הנוספת מוסתרת (ללא מילוי). צבע לכל [מפלגה או גוש] ותווית מספר המושבים."], "gridplot": ["w", "צור תרשים רשת של 10×10 שבו כל ריבוע = 1%: [X] ריבועים בצבע בולט והשאר באפור בהיר. בנה זאת בטבלה של תאים ריבועיים עם עיצוב מותנה, והצג את האחוז בגדול לצד הרשת."], "venn": ["n", "צור דיאגרמת ון של [2–3 הקבוצות] עם SmartArt מסוג Basic Venn. שם בכל עיגול והמשותף באזור החפיפה. זו המחשה סכמטית – גודל העיגולים לא מייצג כמות."], "waterfall": ["n", "צור תרשים מפל (Waterfall) מ[ערך הפתיחה] דרך [הרכיבים] עד [ערך הסיום]. סמן את עמודות הפתיחה והסיום כ\"סך הכול\" (Set as total), צבע שונה לתוספות ולהפחתות, ותווית ערך על כל עמודה."], "column": ["n", "צור תרשים עמודות אנכיות של [המדד] לפי [קטגוריה]. ציר שמתחיל ב־0, תווית ערך מעל כל עמודה, בלי קווי רשת, ו[הפריט החשוב] בצבע בולט."], "bar": ["n", "צור תרשים עמודות אופקיות של [המדד] לפי [קטגוריה] – מתאים כששמות הקטגוריות ארוכים. ציר שמתחיל ב־0, מיון לפי גודל, ותווית ערך בקצה כל עמודה."], "colGroup": ["n", "צור תרשים עמודות אנכיות מקובצות: [קטגוריה] בציר האופקי ועמודה לכל [סדרה], 2–3 סדרות לכל היותר. ציר מ־0, צבע כהה לסדרה העיקרית ובהיר לסדרת ההשוואה, ומקרא מעל התרשים."], "barGroup": ["n", "צור תרשים עמודות אופקיות מקובצות: [קטגוריה] בציר האנכי ועמודה לכל [סדרה], 2–3 סדרות לכל היותר. ציר מ־0, מיון לפי הסדרה העיקרית, צבע כהה לעיקרית ובהיר להשוואה."], "symProp": ["w", "צור תרשים סמלים פרופורציונליים: תרשים בועות שבו הבועות מסודרות בשורה (Y קבוע) וגודלן לפי [הערך]. תווית שם וערך לכל בועה – הסמלים מראים סדר גודל, לא הבדלים דקים."], "isotype": ["w", "צור איזוטייפ: תרשים עמודות אופקיות שבו המילוי הוא אייקון של [אדם או מוצר] במצב Stack and Scale, כך שכל אייקון = [יחידה אחת]. ודא שהערכים שלמים (בלי חצאי אייקונים) ושים את המספר בקצה כל שורה."], "radar": ["n", "צור תרשים מכ\"ם של [הפריטים] על פני [5–8 מדדים] באותה סקאלה. סדר את המדדים כך שמדדים קשורים יהיו סמוכים, 2–3 סדרות לכל היותר, ומילוי שקוף חלקית."], "bullet": ["w", "צור תרשים קליע לכל [מדד]: רקע של שלוש רצועות טווח (חלש / סביר / טוב) בגווני אפור, עמודה דקה וכהה של הערך בפועל מעליהן, וקו אנכי קצר ליעד. בנה מעמודות אופקיות מוערמות לרצועות, סדרה על ציר משני לערך, וקו שגיאה ליעד."], "parallel": ["c", "צור תרשים קואורדינטות מקבילות: ציר אנכי לכל [מדד] (מנורמל ל־0–100) וקו לכל [פריט] שעובר בין הצירים. כל הקווים באפור שקוף ו[הפריט החשוב] בצבע בולט; סדר את הצירים כך שהקשרים יבלטו."], "choro": ["n", "צור מפה כוריפלטית (Filled Map) של [המדד] לפי [מדינה / מחוז / אזור]. השתמש בשיעור (לנפש או באחוזים) ולא בסכום, סולם של צבע אחד מבהיר לכהה, ומקרא עם טווחים עגולים."], "propMap": ["c", "צור מפת סמלים פרופורציונליים: מפת בסיס של [האזור] ועיגול על כל [מקום] לפי קואורדינטות, שגודלו לפי [הסכום]. שקיפות לעיגולים ומקרא גדלים עם 2–3 ערכי דוגמה."], "flowMap": ["c", "צור מפת זרימה: מפת בסיס של [האזור] וקווים מעוקלים מ[המקור] ל[היעד] לפי קואורדינטות, שעוביים לפי [הנפח]. חץ או התחדדות שמראים כיוון, ותוויות רק לזרימות הגדולות."], "contour": ["c", "צור מפת קווי גובה (קונטור) של [המדד] על פני [השטח], מנתוני רשת של X, Y וערך. קווים בהפרשים עגולים עם תוויות עליהם; אם יש ערכי פלוס ומינוס – סכמת צבעים מתפצלת סביב 0."], "eqCarto": ["c", "צור קרטוגרמה שוות־יחידות: כל [אזור] הוא משושה (או ריבוע) באותו גודל, ממוקם בערך במיקומו הגאוגרפי, וצבוע לפי [הערך]. קיצור שם בתוך כל משושה."], "scCarto": ["c", "צור קרטוגרמה לפי ערך: מפה שבה שטח כל [אזור] נמתח או מתכווץ לפי [הערך] (למשל אוכלוסייה), תוך שמירה על הסדר הגאוגרפי. תוויות לאזורים הגדולים."], "dotDens": ["c", "צור מפת צפיפות נקודות: מפת בסיס של [האזור] ונקודה קטנה ושקופה לכל [אירוע או מקום] לפי קואורדינטות. הוסף הערה קצרה על הדפוס שהקורא צריך לראות."], "heatMap": ["c", "צור מפת חום גאוגרפית: חלק את [השטח] לרשת של תאים קבועים וצבע כל תא לפי [העוצמה] בסולם של צבע אחד, מעל מפת בסיס חיוורת. מקרא לסולם."], "sankey": ["c", "צור דיאגרמת סנקי של [הנפח] מ[שלב או מקור] ל[שלב או יעד], מטבלה של מקור, יעד וערך. רוחב כל זרם לפי הערך, צבע לפי המקור, ותוויות שם וערך ליד כל צומת."], "waterfallH": ["n", "צור תרשים מפל (Waterfall) של התהליך: [ערך הפתיחה], [השלבים עם התוספות וההפחתות], [ערך הסיום]. סמן פתיחה וסיום כ\"סך הכול\", צבע שונה לפלוס ולמינוס, ותווית ערך על כל שלב."], "chord": ["c", "צור דיאגרמת מיתרים מטבלת מטריצה של זרימות בין [הישויות] (שורה = מקור, עמודה = יעד). קשת לכל ישות לפי סך הזרימה שלה, מיתר לכל זוג שעוביו לפי הנפח, וצבע לפי מי שמרוויח נטו."], "network": ["c", "צור תרשים רשת מטבלת קשרים (מקור, יעד, משקל): צומת לכל [ישות] שגודלו לפי מספר הקשרים שלה, וקו לכל קשר שעוביו לפי המשקל. פריסה אוטומטית (force-directed) ותוויות רק לצמתים המרכזיים."]};
+const FE={n:'מובנה ב־Office',w:'בעקיפין ב־Office',c:'דורש Python'};
+const SUF={n:'צור אותו כתרשים מובנה שאפשר לערוך באקסל או בפאוורפוינט.',w:'בנה אותו מתרשים מובנה של אקסל או פאוורפוינט. אם אי אפשר ליצור אותו אוטומטית – הסבר לי צעד אחר צעד איך לבנות אותו בעצמי.',c:'זה לא תרשים מובנה ב־Office: צור אותו בקוד Python (למשל Python in Excel, או ניתוח נתונים בכלי ה־AI) והחזר תמונת PNG ברזולוציה גבוהה לשקופית. אם יש תוויות בעברית – ודא שהטקסט מוצג מימין לשמאל ולא הפוך.'};
+const TITLE='כותרת: משפט שאומר את המסקנה, לא רק את הנושא.';
+const DATA='הנתונים: [הדבק כאן טבלה, או: הנתונים בטבלה שסימנתי]';
+const SEL="אני מכין/ה [שקף או דוח] עבור [הקהל]. המסר שאני רוצה להעביר: [משפט אחד].\n1. קבע איזה קשר בנתונים הכי חשוב למסר: סטייה, מתאם, שינוי לאורך זמן, דירוג, התפלגות, חלק מהשלם, גודל, מרחבי או זרימה.\n2. המלץ על סוג התרשים המתאים ביותר בקטגוריה הזו, והסבר במשפט אחד למה.\n3. הצע חלופה אחת, וציין איזה תרשים לא כדאי לבחור כאן ולמה.\n4. העדף תרשים מובנה של אקסל או פאוורפוינט. אם התרשים המתאים אינו מובנה – אמור זאת והצע את החלופה המובנית הקרובה ביותר.\n5. צור את התרשים שבחרת, עם כותרת שאומרת את המסקנה.\nהנתונים: [הדבק כאן טבלה, או: הנתונים בטבלה שסימנתי]";
+const promptOf=ch=>{const [t,b]=PR[ch.ic];return [b,SUF[t],TITLE,DATA].join('\n')};
+const showP=t=>esc(t).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');
+const pbox=(title,text,fe)=>`<section class="pbox"><div class="ph2"><h3>${title}</h3>${fe?`<span class="fe fe-${fe}">${FE[fe]}</span>`:''}</div><pre>${showP(text)}</pre><div class="pact"><button class="copy" data-copy>העתקת הפרומפט</button><span>מחליפים את מה שבסוגריים המרובעים ומדביקים בכלי ה־AI</span></div></section>`;
+async function copyP(btn){const pre=btn.closest('.pbox').querySelector('pre');let ok=false;
+  try{await navigator.clipboard.writeText(pre.textContent);ok=true}catch(e){}
+  if(!ok){try{const r=document.createRange();r.selectNodeContents(pre);const g=getSelection();g.removeAllRanges();g.addRange(r);ok=document.execCommand('copy')}catch(e){}}
+  btn.textContent=ok?'הועתק':'הטקסט סומן – העתיקו עם Ctrl+C';clearTimeout(btn._t);btn._t=setTimeout(()=>btn.textContent='העתקת הפרומפט',2200)}
+
+
+/* ---------- search: synonyms, plurals, generic words ---------- */
+const GEN=new Set(['גרף','גרפים','תרשים','תרשימי','תרשימים','דיאגרמה','דיאגרמות','chart','charts','graph','plot']);
+const SYN={'אקסל':['office'],'excel':['office'],'פאוורפוינט':['office'],'powerpoint':['office'],'קופיילוט':['office'],'copilot':['office'],'פייתון':['python'],'קוד':['python'],'פאי':['עוגה'],'pie':['עוגה'],'בר':['עמודות'],'ברים':['עמודות'],'עמודה':['עמוד'],'דונאט':['סופגנייה'],'donut':['doughnut','סופגנייה'],'מפות':['מפה','מפת'],'מפה':['מפה','מפת'],'קווים':['קו'],'קוים':['קו'],'קווי':['קו'],'נקודה':['נקוד'],'בועה':['בועות'],'עיגולים':['עיגול'],'אחוז':['אחוז','חלק'],'אחוזים':['אחוז','חלק'],'השוואה':['השוו','גודל'],'מגמה':['מגמ','זמן'],'מגמות':['מגמ','זמן'],'היסטוגרם':['היסטוגרמה'],'סקר':['סקר'],'סקרים':['סקר'],'בחירות':['בחירות'],'תקציב':['תקציב','מפל'],'מניה':['מניה'],'מניות':['מניה']};
+const norm=t=>t.toLowerCase().replace(/[֑-ׇ]/g,'').replace(/["'״׳־–-]/g,' ');
+const stem=t=>t.length>=5&&/(ים|ות)$/.test(t)?t.slice(0,-2):t;
+const HAY=CH.map(ch=>{const x=CM[ch.cat];return norm([ch.he,ch.en,ch.d,x.he,x.en,x.q,x.ex,FE[PR[ch.ic][0]]].join(' '))});
+const search=q=>{const toks=norm(q).split(/\s+/).filter(t=>t&&!GEN.has(t));if(!toks.length)return CH.slice();return CH.filter((ch,k)=>toks.every(t=>[t,stem(t),...(SYN[t]||[])].some(v=>HAY[k].includes(v))))};
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+$('mosaic').innerHTML=CATS.map(x=>`<button class="tile" data-go="${x.id}">${svg(x.ic,x)}<b>${x.he}</b><span>${x.q}</span></button>`).join('');
+$('cats').innerHTML=CATS.map(x=>`<button class="cat" data-go="${x.id}" aria-pressed="false">${x.he}</button>`).join('')+'<button class="cat" id="all" aria-pressed="false">הכול</button><button class="sbtn" id="sopen" aria-label="חיפוש תרשים" aria-expanded="false" aria-controls="sbar"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.6 11.6L16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
+
+let list=[];
+const card=(ch,tag)=>{const x=CM[ch.cat];return `<button class="card" data-i="${ch.i}" style="${cv(x)}">${svg(ch.ic,x)}${tag?`<span class="tag">${x.he}</span>`:''}<h3>${ch.he}</h3><div class="en">${ch.en}</div><p>${ch.d}</p><span class="fe fe-${PR[ch.ic][0]}">${FE[PR[ch.ic][0]]}</span></button>`};
+const panel=x=>{const items=CH.filter(ch=>ch.cat===x.id);list.push(...items);return `<section class="panel" id="p-${x.id}"><hr class="aur"><div class="ph"><span class="badge">${STAR}${x.q}</span><h2>${x.he}</h2><p>${x.d}</p><p class="ex"><b>דוגמאות לשימוש:</b> ${x.ex}</p></div><div class="grid" aria-label="סוגי תרשימים">${items.map(ch=>card(ch)).join('')}</div></section>`};
+
+let view='deviation';
+function render(){
+  const q=$('q').value.trim();list=[];
+  document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',String(!q&&b.dataset.go===view)));
+  $('all').setAttribute('aria-pressed',String(!q&&view==='all'));
+  document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',String(!q&&t.dataset.go===view)));
+  let html;
+  if(q){
+    const hits=search(q);list=hits;
+    html=hits.length?`<section class="panel"><div class="grid">${hits.map(ch=>card(ch,true)).join('')}</div></section>`:`<div class="empty"><p>לא נמצאו תרשימים עבור "${esc(q)}". נסו מילה אחרת, או עברו לקטגוריה:</p><div class="jump">${CATS.map(x=>`<button data-go="${x.id}" style="${cv(x)}">${x.he}</button>`).join('')}</div></div>`;
+    $('count').textContent=`${hits.length} תוצאות`;
+  }else if(view==='all'){html=CATS.map(panel).join('');$('count').textContent=`${CH.length} סוגי תרשימים ב־9 קטגוריות`}
+  else{html=panel(CM[view]);$('count').textContent=`${list.length} סוגי תרשימים`}
+  $('main').innerHTML=html;
+  setSpy(q);
+  const act=document.querySelector('.cat[aria-pressed=true]');
+  if(act){const cs=$('cats'),A=act.getBoundingClientRect(),B=cs.getBoundingClientRect();if(A.left<B.left||A.right>B.right)cs.scrollBy({left:(A.left+A.width/2)-(B.left+B.width/2),behavior:'smooth'})}
+}
+const inPill=el=>{const cs=$('cats'),A=el.getBoundingClientRect(),B=cs.getBoundingClientRect();if(A.left<B.left||A.right>B.right)cs.scrollBy({left:(A.left+A.width/2)-(B.left+B.width/2),behavior:'smooth'})};
+let spy=null;
+function setSpy(q){
+  if(spy){spy.disconnect();spy=null}
+  document.querySelectorAll('.cat.here').forEach(b=>b.classList.remove('here'));
+  if(q||view!=='all'||!('IntersectionObserver' in window))return;
+  spy=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const id=e.target.id.slice(2);document.querySelectorAll('.cat[data-go]').forEach(b=>{const on=b.dataset.go===id;b.classList.toggle('here',on);if(on)inPill(b)})}},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('.panel[id^="p-"]').forEach(p=>spy.observe(p));
+}
+function go(id,scroll){
+  $('q').value='';$('q2').value='';view=CM[id]||id==='all'?id:'deviation';
+  render();
+  try{if(location.hash.slice(1)!==view)history.replaceState(null,'','#'+view)}catch(e){}
+  try{localStorage.setItem('vv-he',view)}catch(e){}
+  if(scroll)$('main').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){if($('dlg').open)$('dlg').close();go(g.dataset.go,true);return}
+  const cp=e.target.closest('[data-copy]');if(cp){copyP(cp);return}
+  const o=e.target.closest('[data-open]');if(o){openD(+o.dataset.open);return}
+  const k=e.target.closest('.card');if(k)openD(+k.dataset.i);
+});
+$('all').onclick=()=>go('all');
+$('q').addEventListener('input',()=>{$('q2').value=$('q').value;render()});
+$('q2').addEventListener('input',()=>{$('q').value=$('q2').value;render();const r=$('main').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('main').scrollIntoView({block:'start'})});
+const sOpen=v=>{$('sbar').hidden=!v;$('sopen').setAttribute('aria-expanded',String(v));if(v){$('q2').value=$('q').value;$('q2').focus()}};
+$('sopen').onclick=()=>sOpen($('sbar').hidden);
+$('sclose').onclick=()=>{sOpen(false);$('sopen').focus()};
+$('q2').addEventListener('keydown',e=>{if(e.key==='Escape')$('sclose').click()});
+
+/* ---------- dialog ---------- */
+const dlg=$('dlg');let cur=0;
+function openD(i){
+  const ch=CH[i],x=CM[ch.cat];cur=list.findIndex(z=>z.i===i);
+  if(cur<0){list=CH.filter(z=>z.cat===ch.cat);cur=list.findIndex(z=>z.i===i)}
+  const base=t=>t.replace(/D$|Rank$|T$/,'');
+  const cats=[...new Set(CH.filter(z=>z.cat!==ch.cat&&(base(z.ic)===base(ch.ic)||z.en===ch.en)).map(z=>z.cat))];
+  const alts=CH.filter(z=>z.cat===ch.cat&&z.i!==ch.i);
+  $('dbody').innerHTML=`${svg(ch.ic,x,ch.he)}<div><span class="tag" style="${cv(x)}">${x.he}</span><h2 id="dt">${ch.he}</h2><div class="en">${ch.en}</div><p>${ch.d}</p>${cats.length?`<h3>מופיע גם בקטגוריה</h3><div class="also">${cats.map(id=>`<button class="tag" data-go="${id}" style="${cv(CM[id])}">${CM[id].he}</button>`).join('')}</div>`:''}<h3>חלופות באותה קטגוריה</h3><div class="also alts">${alts.map(z=>`<button data-open="${z.i}">${z.he}</button>`).join('')}</div></div>${pbox('פרומפט ל־AI',promptOf(ch),PR[ch.ic][0])}`;
+  document.querySelector('.dnav').hidden=false;
+  $('dprev').disabled=cur<=0;$('dnext').disabled=cur>=list.length-1;
+  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+  $('dbody').scrollTop=0;dlg.scrollTop=0;
+}
+function openSel(){
+  $('dbody').innerHTML=`<div class="selhead"><span class="badge">${STAR}פרומפט ל־AI</span><h2 id="dt">איזה תרשים מתאים לי?</h2><p>מדביקים בכלי ה־AI את הנתונים ומשפט אחד על המסר, והוא ממליץ על תרשים מתוך 9 הקטגוריות ובונה אותו.</p></div>${pbox('הפרומפט',SEL,'')}`;
+  document.querySelector('.dnav').hidden=true;
+  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+  dlg.scrollTop=0;
+}
+$('aip').onclick=openSel;
+$('dx').onclick=()=>dlg.close();
+$('dprev').onclick=()=>cur>0&&openD(list[cur-1].i);
+$('dnext').onclick=()=>cur<list.length-1&&openD(list[cur+1].i);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('dprev').click();if(e.key==='ArrowLeft')$('dnext').click()});
+
+/* ---------- star field ---------- */
+{const g=rng(42);let s='';for(let k=0;k<150;k++){const x=g()*100,y=g()*100,R=g()<.88?.6:1.1;s+=`<circle cx="${f(x)}%" cy="${f(y)}%" r="${R}" fill="#fff" opacity="${f(.12+g()*.45)}"/>`}$('sky').innerHTML=`<svg width="100%" height="100%" aria-hidden="true">${s}</svg>`}
+
+/* ---------- start ---------- */
+let start=location.hash.slice(1);const deep=!!(CM[start]||start==='all');
+if(!CM[start]&&start!=='all'){try{start=localStorage.getItem('vv-he')||''}catch(e){start=''}}
+go(CM[start]||start==='all'?start:'deviation');
+if(deep){try{history.scrollRestoration='manual'}catch(e){}const jump=()=>$('main').scrollIntoView({block:'start'});requestAnimationFrame(jump);addEventListener('load',()=>setTimeout(jump,60),{once:true})}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view&&(CM[h]||h==='all'))go(h,true)});
+}
+</script>
+</body>
+</html>
