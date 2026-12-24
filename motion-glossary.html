@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="אדי לבנטמן, Goodpoint" />
   <title>מילון תנועה ויזואלי — Visual Motion Glossary (134 הדגמות חיות)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:wght@100..1000&display=swap" rel="stylesheet" />
   <style>
 :root {
   --bg: #090B10;
@@ -27,9 +28,9 @@
   --emerald: #10B981;
   --radius: 16px;
   --radius-sm: 10px;
-  --font-he: 'Heebo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  --font-en: 'Space Grotesk', 'Heebo', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-he: 'Google Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-en: 'Google Sans', system-ui, sans-serif;
+  --font-mono: 'Google Sans Code', 'Google Sans', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -143,6 +144,44 @@ body {
 
 .stat-pill .lbl {
   font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* === Credits === */
+.credit {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.credit a {
+  color: var(--lime);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.credit a:hover,
+.credit a:focus-visible { text-decoration: underline; }
+
+.hero-credit { margin-top: 14px; }
+
+.focus-credit { font-size: 12.5px; }
+
+.site-footer { border-top: 1px solid var(--border); }
+
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 14px;
   color: var(--text-muted);
 }
 
@@ -927,6 +966,7 @@ body {
         <p class="hero-sub">
           הדגמה חיה לכל מונח אנימציה, קצב, טיפוגרפיה, מעבר, סגנון ו-FX. לחצו על <strong>+</strong> בכל כרטיס כדי להרכיב פרומפט משולב מוכן להעתקה, או על <strong>⤢</strong> להגדלה במסך מלא.
         </p>
+        <p class="credit hero-credit">כתיבה ועיצוב: אדי לבנטמן, <a href="https://goodpoint.co.il" target="_blank" rel="noopener">Goodpoint</a></p>
       </div>
       <div class="hero-stats">
         <div class="stat-pill"><span class="num" id="visibleCount">134</span><span class="lbl">הדגמות מוצגות</span></div>
@@ -977,6 +1017,13 @@ body {
     <p>נסו מילת חיפוש אחרת או נקו את מסנני הכלים והקטגוריות.</p>
   </div>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="credit">כתיבה ועיצוב: אדי לבנטמן, <a href="https://goodpoint.co.il" target="_blank" rel="noopener">Goodpoint</a></p>
+      <p class="footer-note">מילון תנועה ויזואלי</p>
+    </div>
+  </footer>
+
   <!-- Floating Prompt Stack Composer -->
   <aside class="prompt-tray" id="promptTray" aria-label="בונה פרומפט משולב">
     <div class="tray-top">
@@ -1015,6 +1062,7 @@ body {
           <button type="button" class="action-btn" id="focusCopyTermBtn">העתקת המונח</button>
           <button type="button" class="action-btn primary" id="focusCopyPromptBtn">העתקת הפרומפט</button>
         </div>
+        <p class="credit focus-credit">אדי לבנטמן, <a href="https://goodpoint.co.il" target="_blank" rel="noopener">Goodpoint</a></p>
       </div>
     </div>
   </div>
@@ -1413,7 +1461,7 @@ function drawEasingDemo(ctx, w, h, t, easeFn, label, accent = '#00E5FF', extra =
 
   // Label
   ctx.fillStyle = 'rgba(255,255,255,0.58)';
-  ctx.font = '600 10.5px "JetBrains Mono", monospace';
+  ctx.font = '600 10.5px "Google Sans Code", monospace';
   ctx.fillText(label, gx, gy - 9);
 }
 
@@ -1533,7 +1581,7 @@ const CANVAS_DEMOS = {
     ctx.restore();
 
     ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     ctx.fillText(label, 16, 22);
   }),
 
@@ -1614,7 +1662,7 @@ const CANVAS_DEMOS = {
     });
 
     ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     ctx.fillText('BASE -> MID (-0.75) -> TIP (-1.5)', 14, 20);
   }),
 
@@ -1717,7 +1765,7 @@ const CANVAS_DEMOS = {
     ctx.beginPath(); ctx.arc(x, cy, 13, 0, Math.PI * 2); ctx.fill();
 
     ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     ctx.fillText('DENSE (SLOW)', 20, cy - 34);
     ctx.fillText('WIDE (FAST)', w / 2 - 34, cy - 34);
   }),
@@ -1793,7 +1841,7 @@ const CANVAS_DEMOS = {
     ctx.setLineDash([]);
 
     ctx.fillStyle = '#C8FF2E';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     ctx.fillText('TARGET', targetX - 20, 20);
 
     // Track
@@ -1943,7 +1991,7 @@ const CANVAS_DEMOS = {
     // High damping (critically damped, almost no bounce)
     const highVal = 1 - Math.exp(-5.8 * u) * (1 + 5.8 * u);
 
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     // Row 1
     ctx.fillStyle = 'rgba(255,255,255,0.45)';
     ctx.fillText('LOW DAMPING', 18, yLow - 16);
@@ -1990,7 +2038,7 @@ const CANVAS_DEMOS = {
     ctx.beginPath(); ctx.moveTo(pushStopX, 28); ctx.lineTo(pushStopX, cy + 16); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    ctx.font = '600 9.5px "JetBrains Mono", monospace';
+    ctx.font = '600 9.5px "Google Sans Code", monospace';
     ctx.fillText('FORCE STOPS', pushStopX - 30, 22);
 
     // Push arrow only while u < 0.22
@@ -2035,7 +2083,7 @@ const CANVAS_DEMOS = {
       ctx.beginPath(); ctx.arc(w * 0.65 - p * 180, cy + 36, 7, 0, Math.PI * 2); ctx.fill();
     }
     ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     ctx.fillText(p < 0.18 ? 'FLICK' : 'COASTING...', 14, 22);
   }),
 
@@ -2067,7 +2115,7 @@ const CANVAS_DEMOS = {
       ctx.strokeStyle = '#FFB800'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(w / 2 + 26, y); ctx.lineTo(w / 2 + 26, y + len); ctx.stroke();
       ctx.fillStyle = '#FFB800';
-      ctx.font = '600 9.5px "JetBrains Mono", monospace';
+      ctx.font = '600 9.5px "Google Sans Code", monospace';
       ctx.fillText('g ↓', w / 2 + 34, y + len / 2 + 3);
     }
 
@@ -2185,7 +2233,7 @@ const CANVAS_DEMOS = {
     ctx.lineWidth = 2.5;
     ctx.stroke();
     ctx.fillStyle = '#FFB800';
-    ctx.font = '700 13px "Space Grotesk", sans-serif';
+    ctx.font = '700 13px "Google Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('WOBBLE', 0, 5);
     ctx.restore();
@@ -2302,7 +2350,7 @@ const CANVAS_DEMOS = {
     ctx.fill();
 
     ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     ctx.fillText(`KEYFRAME #${step + 1} (HOLD)`, 14, 22);
   }),
 
@@ -2321,7 +2369,7 @@ const CANVAS_DEMOS = {
     ctx.fillStyle = '#00E5FF';
     ctx.fill();
     ctx.fillStyle = '#06121A';
-    ctx.font = '800 14px "Space Grotesk", sans-serif';
+    ctx.font = '800 14px "Google Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('SNAPPY 220ms', 0, 5);
     ctx.restore();
@@ -2347,7 +2395,7 @@ const CANVAS_DEMOS = {
       ctx.fill();
     }
     ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     ctx.fillText('+80ms STAGGER', 14, 22);
   }),
 
@@ -2376,7 +2424,7 @@ const CANVAS_DEMOS = {
     const p2 = clamp(((t % cycle) - 0.22) / 1.1, 0, 1);
     const y1 = h * 0.36, y2 = h * 0.68;
 
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     ctx.fillStyle = '#00E5FF'; ctx.fillText('LAYER A (0f)', 16, y1 - 15);
     ctx.fillStyle = '#FF4D2E'; ctx.fillText('LAYER B (+6f)', 16, y2 - 15);
 
@@ -2410,7 +2458,7 @@ const CANVAS_DEMOS = {
       ctx.fill();
     }
     ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     ctx.fillText('OFF-BEAT ACCENTS', 14, 22);
   }),
 
@@ -2429,7 +2477,7 @@ const CANVAS_DEMOS = {
       ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
     }
     ctx.fillStyle = 'rgba(255,255,255,0.75)';
-    ctx.font = '700 22px "Space Grotesk", sans-serif';
+    ctx.font = '700 22px "Google Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('∞', cx, cy + 7);
   }),
@@ -2455,7 +2503,7 @@ const CANVAS_DEMOS = {
     ctx.beginPath(); ctx.arc(x, cy, 13, 0, Math.PI * 2); ctx.fill();
 
     ctx.fillStyle = 'rgba(255,255,255,0.6)';
-    ctx.font = '600 10.5px "JetBrains Mono", monospace';
+    ctx.font = '600 10.5px "Google Sans Code", monospace';
     ctx.fillText(forward ? 'FORWARD →' : '← REVERSE', 16, 24);
   }),
 
@@ -2658,7 +2706,7 @@ const CANVAS_DEMOS = {
     ctx.beginPath(); ctx.moveTo(cx - 56, cy); ctx.lineTo(cx + 56, cy); ctx.moveTo(cx, cy - 56); ctx.lineTo(cx, cy + 56); ctx.stroke();
 
     ctx.fillStyle = '#00E5FF';
-    ctx.font = '600 9.5px "JetBrains Mono", monospace';
+    ctx.font = '600 9.5px "Google Sans Code", monospace';
     ctx.fillText(`TRK ${(Math.sin(t) * 45 + 90).toFixed(1)}°`, 24, 34);
     ctx.fillText(`FPS 60.0`, w - 76, h - 22);
 
@@ -2788,7 +2836,7 @@ const CANVAS_DEMOS = {
     // Split divider
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(split, 12); ctx.lineTo(split, h - 12); ctx.stroke();
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillText('SOFT', 16, 22);
     ctx.fillStyle = '#C8FF2E'; ctx.fillText('CRISP VECTOR', w - 92, 22);
   }),
@@ -2799,7 +2847,7 @@ const CANVAS_DEMOS = {
     const xLow = lerp(x1, x2, (Math.sin(tLow * 3.0) + 1) / 2);
     const xHigh = lerp(x1, x2, (Math.sin(t * 3.0) + 1) / 2);
 
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     // Choppy
     ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillText('LOW FPS (CHOPPY)', 16, 36);
     ctx.strokeStyle = 'rgba(255,255,255,0.12)';
@@ -2839,7 +2887,7 @@ const CANVAS_DEMOS = {
       ctx.beginPath(); ctx.arc(sx, sy, 1.8, 0, Math.PI * 2); ctx.fill();
     }
     ctx.fillStyle = 'rgba(255,255,255,0.65)';
-    ctx.font = '600 11px "Space Grotesk", sans-serif';
+    ctx.font = '600 11px "Google Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('CALM AMBIENT LAYER', w / 2, h / 2 + 4);
   }),
@@ -2875,7 +2923,7 @@ const CANVAS_DEMOS = {
       const mx = lerp(tx1, tx2, sec / cycle);
       ctx.fillStyle = u >= sec ? '#C8FF2E' : 'rgba(255,255,255,0.35)';
       ctx.fillRect(mx - 1, ty - 7, 2, 14);
-      ctx.font = '600 9.5px "JetBrains Mono", monospace';
+      ctx.font = '600 9.5px "Google Sans Code", monospace';
       ctx.fillText(lbl, mx - 8, ty + 18);
     });
 
@@ -2885,7 +2933,7 @@ const CANVAS_DEMOS = {
     ctx.fillRect(phX - 1.5, ty - 10, 3, 20);
 
     ctx.fillStyle = '#fff';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "Google Sans Code", monospace';
     ctx.fillText(`${u.toFixed(2)}s  |  ${beatLabel}`, 16, 22);
   }),
 
@@ -2913,7 +2961,7 @@ const CANVAS_DEMOS = {
     ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R, 7, 0, Math.PI * 2); ctx.fill();
 
     ctx.fillStyle = '#C8FF2E';
-    ctx.font = '600 9.5px "JetBrains Mono", monospace';
+    ctx.font = '600 9.5px "Google Sans Code", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('START = END', cx, sy - 11);
     ctx.fillStyle = 'rgba(255,255,255,0.65)';
@@ -3223,7 +3271,7 @@ const DOM_DEMOS_PART1 = {
     const box = document.createElement('div');
     box.className = 'demo-box';
     box.innerHTML = `<div style="text-align:center;">
-      <div class="vf-txt" style="font-family:'Heebo',sans-serif;font-size:38px;color:#fff;line-height:1.1;">WEIGHT</div>
+      <div class="vf-txt" style="font-family:'Google Sans Flex','Google Sans',sans-serif;font-size:38px;color:#fff;line-height:1.1;">WEIGHT</div>
       <div class="vf-lbl" style="font-family:var(--font-mono);font-size:11px;color:#C8FF2E;margin-top:6px;">wght: 400</div>
     </div>`;
     el.appendChild(box);
@@ -3340,7 +3388,7 @@ const DOM_DEMOS_PART1 = {
     box.style.webkitMaskImage = box.style.maskImage;
     box.innerHTML = `<div class="cr-col" style="text-align:center;font-size:12px;letter-spacing:0.12em;line-height:1.9;color:#CBD5E1;">
       <div style="color:#FFB800;font-weight:800;">DIRECTED BY</div>
-      <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:10px;">MOTION LAB</div>
+      <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:10px;">GOODPOINT</div>
       <div style="color:#FFB800;font-weight:800;">ANIMATION</div>
       <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:10px;">60FPS ENGINE</div>
       <div style="color:#FFB800;font-weight:800;">FIN</div>
@@ -3381,8 +3429,8 @@ const DOM_DEMOS_PART1 = {
     const box = document.createElement('div');
     box.className = 'demo-box';
     box.innerHTML = `<svg viewBox="0 0 260 100" style="width:90%;height:auto;">
-      <text x="130" y="68" text-anchor="middle" font-size="56" font-weight="900" font-family="Space Grotesk, sans-serif"
-        fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-dasharray="280" class="sd-path">DRAW</text>
+      <text x="130" y="68" text-anchor="middle" font-size="56" font-weight="900" font-family="Google Sans, sans-serif"
+        fill="#0D1018" paint-order="stroke" stroke-linejoin="round" stroke="#00E5FF" stroke-width="5" stroke-dasharray="280" class="sd-path">DRAW</text>
     </svg>`;
     el.appendChild(box);
     const pth = box.querySelector('.sd-path');
@@ -3403,9 +3451,9 @@ const DOM_DEMOS_PART1 = {
       <defs>
         <clipPath id="${id}"><rect class="otf-rect" x="0" y="0" width="0" height="100"/></clipPath>
       </defs>
-      <text x="130" y="68" text-anchor="middle" font-size="56" font-weight="900" font-family="Space Grotesk, sans-serif"
-        fill="none" stroke="#FF4D2E" stroke-width="2.5">FILL</text>
-      <text x="130" y="68" text-anchor="middle" font-size="56" font-weight="900" font-family="Space Grotesk, sans-serif"
+      <text x="130" y="68" text-anchor="middle" font-size="56" font-weight="900" font-family="Google Sans, sans-serif"
+        fill="#0D1018" paint-order="stroke" stroke-linejoin="round" stroke="#FF4D2E" stroke-width="5">FILL</text>
+      <text x="130" y="68" text-anchor="middle" font-size="56" font-weight="900" font-family="Google Sans, sans-serif"
         fill="#FF4D2E" clip-path="url(#${id})">FILL</text>
     </svg>`;
     el.appendChild(box);
@@ -3849,7 +3897,7 @@ const DOM_DEMOS_PART1 = {
       <rect class="ig-b" x="98" y="108" width="22" height="0" rx="4" fill="#FF4D2E"/>
       <circle cx="186" cy="68" r="30" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
       <circle class="ig-ring" cx="186" cy="68" r="30" fill="none" stroke="#FFB800" stroke-width="10" stroke-dasharray="188.5" stroke-dashoffset="188.5" transform="rotate(-90 186 68)"/>
-      <text class="ig-pct" x="186" y="73" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="JetBrains Mono">0%</text>
+      <text class="ig-pct" x="186" y="73" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Google Sans Code">0%</text>
     </svg>`;
     el.appendChild(box);
     const bars = [...box.querySelectorAll('.ig-b')];
@@ -3997,7 +4045,7 @@ const DOM_DEMOS_PART1 = {
       </defs>
       <g filter="url(#${id})">
         <rect x="48" y="26" width="164" height="88" rx="18" fill="url(#${id}_g)" stroke="#00E5FF" stroke-width="3"/>
-        <text x="130" y="80" text-anchor="middle" fill="#fff" font-size="30" font-weight="900" font-family="Space Grotesk">LIQUID</text>
+        <text x="130" y="80" text-anchor="middle" fill="#fff" font-size="30" font-weight="900" font-family="Google Sans">LIQUID</text>
       </g>
     </svg>`;
     el.appendChild(box);
@@ -4198,7 +4246,7 @@ const DOM_DEMOS_UI = {
       <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
       <circle class="pr-c" cx="60" cy="60" r="42" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round"
         stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" transform="rotate(-90 60 60)"/>
-      <text class="pr-t" x="60" y="65" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-family="JetBrains Mono">0%</text>
+      <text class="pr-t" x="60" y="65" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-family="Google Sans Code">0%</text>
     </svg>`;
     el.appendChild(box);
     const c = box.querySelector('.pr-c'), txt = box.querySelector('.pr-t');
